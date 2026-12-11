@@ -1,0 +1,218 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>따갈로그 #58 Taglish·구어</title>
+<meta name="claude:search" content="한국어 사용자를 위한 따갈로그(필리핀어) 하루 학습 페이지. Taglish·구어 문장 5개를 강세·발음·단어 표와 함께 카드로 보여 주고, 학습지 탭에서 장면 이야기형 8문제를 한 문제씩 풀며 바로 정답과 해설을 확인한다. 단어장, 회화 수업, 퀴즈 워크북 형태.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: one centered workbook; tabs switch between sentence cards and the one-question-at-a-time quiz */
+:root{
+  --bg:#f3f5fb; --card:#ffffff; --fg:#1b2238; --muted:#5d6680; --line:#dfe3ef;
+  --accent:#1f4fa8; --sun:#f2b705;
+  --ok:#1d8a52; --ok-bg:#e4f5ec; --bad:#c23a32; --bad-bg:#fbe9e7;
+  --display:"Jua","Noto Sans KR",system-ui,sans-serif;
+  --body:"Noto Sans KR",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11152a; --card:#1a2038; --fg:#e8ebf5; --muted:#9aa3bd; --line:#2c3454;
+  --accent:#7ea6ff; --sun:#f5c638;
+  --ok:#5fd394; --ok-bg:#183527; --bad:#ff8a80; --bad-bg:#3a1d1d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11152a; --card:#1a2038; --fg:#e8ebf5; --muted:#9aa3bd; --line:#2c3454;
+  --accent:#7ea6ff; --sun:#f5c638;
+  --ok:#5fd394; --ok-bg:#183527; --bad:#ff8a80; --bad-bg:#3a1d1d; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:560px;margin:0 auto;padding-block:20px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-direction:column;gap:4px}
+.eyebrow{font-size:13px;letter-spacing:.06em;color:var(--muted)}
+h1{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.25;margin:0;text-wrap:balance}
+h1 .num{color:var(--accent)}
+.mission{font-size:15px;color:var(--muted)}
+.tabs{display:flex;gap:4px;background:var(--line);border-radius:12px;padding:4px}
+.tab{flex:1;font:inherit;font-weight:700;font-size:15px;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:10px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--card);color:var(--accent)}
+.tab:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.panel{display:flex;flex-direction:column;gap:16px}
+/* sentence cards */
+.sent{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.sent .no{font-family:var(--display);font-size:15px;color:var(--accent)}
+.sent h2{font-family:var(--display);font-weight:400;font-size:23px;line-height:1.3;margin:0}
+.pron{color:var(--muted);font-size:15px}
+.tw{overflow-x:auto}
+.tw table{width:100%;border-collapse:collapse;font-size:14px}
+.tw th{text-align:left;font-weight:500;font-size:12px;letter-spacing:.04em;color:var(--muted);padding:4px 8px;border-bottom:1.5px solid var(--line)}
+.tw td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tw td:first-child{font-weight:700;white-space:nowrap}
+.tr{display:flex;flex-direction:column;gap:2px;background:var(--bg);border-radius:10px;padding:10px 12px;font-size:15px}
+.tr .en{color:var(--muted)}
+.note{font-size:14px;color:var(--fg);border-left:3px solid var(--sun);padding-left:10px}
+/* quiz */
+.progress{display:flex;gap:4px}
+.progress span{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.progress span.ok{background:var(--ok)} .progress span.bad{background:var(--bad)} .progress span.now{background:var(--sun)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.qlabel{font-family:var(--display);font-size:17px;color:var(--accent)}
+.scene{margin:0;font-size:16px}
+.line{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:15px}
+.line b{font-weight:700}
+.line small{display:block;color:var(--muted);font-size:13px}
+.ask{font-weight:700;margin:0}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;
+  font:inherit;color:var(--fg);background:var(--card);border:1.5px solid var(--line);border-radius:12px;
+  padding:13px 14px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.opt .k{font-family:var(--display);font-size:17px;color:var(--muted);min-width:20px}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt.dim{opacity:.55}
+.fb{border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.fb.ok{background:var(--ok-bg)} .fb.bad{background:var(--bad-bg)}
+.fb .t{font-family:var(--display);font-size:20px}
+.fb.ok .t{color:var(--ok)} .fb.bad .t{color:var(--bad)}
+.fb p{margin:0;font-size:15px}
+.next{font:inherit;font-weight:700;border:0;border-radius:12px;padding:14px;background:var(--accent);color:var(--card);cursor:pointer}
+.next:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.result{text-align:center;align-items:center}
+.big{font-family:var(--display);font-size:56px;line-height:1;color:var(--accent)}
+.big small{font-size:24px;color:var(--muted)}
+.review{width:100%;text-align:left;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.review div{display:flex;gap:8px}
+.tip{font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:12px 14px}
+/* stress marks: *x* in pron / English → underlined accent syllable */
+.st{font-weight:700;color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.legend{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;display:flex;flex-direction:column;gap:6px}
+.legend .lt{font-family:var(--display);font-size:16px;color:var(--accent)}
+.legend ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
+.legend .lm{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">오늘의 따갈로그 · 1월 27일</div>
+    <h1><span class="num">#58</span> Taglish·구어 미션</h1>
+    <div class="mission">📱 단톡방 수다 폭발 수요일! 마감 스트레스 → 썸남에게 잠수 당함 → '아 그래?' 리액션 → 월급 전이라 거지 → 친구야 가자!</div>
+  </header>
+  <div class="tabs" role="tablist">
+    <button class="tab" id="tabCards" role="tab" aria-selected="true" aria-controls="cards">📖 문장 카드</button>
+    <button class="tab" id="tabQuiz" role="tab" aria-selected="false" aria-controls="quiz">✏️ 학습지</button>
+  </div>
+  <section class="panel" id="cards" role="tabpanel"></section>
+  <section class="panel" id="quiz" role="tabpanel" hidden>
+    <div class="progress" id="progress"></div>
+    <div class="card" id="card"></div>
+  </section>
+  <div class="tip">💡 Taglish 동사는 영어 단어에 따갈로그 접사만 붙이면 돼요: <b>nakaka-stress</b>(스트레스 받게 하는), <b>na-ghost</b>(잠수 당했다), <b>mag-chat</b>(채팅하다). 슬랭 <b>arat</b>은 tara를 거꾸로 한 말이에요.</div>
+</div>
+
+<script>
+/* 문장 카드: tl 문장(강세 부호 tuldik 표기), pron 발음(*강세 음절*, 끊는 소리 ㅅ), w [따갈로그(부호), 발음(*강세*), 뜻], ko 번역, en 영어(*강세 음절*), ew [English(음절·*강세*), 뜻], note 참고(선택) */
+const CARDS = [{"tl": "Nakaka-stress ang deadline!", "pron": "나카카 스*트레*스 앙 *데*드라인!", "w": [["nakaka-stress", "나카카 스*트레*스", "스트레스 받게 하는 (nakaka- + 영어)"], ["ang", "앙", "주제 표지어"], ["deadline", "*데*드라인", "마감"]], "ko": "마감 때문에 스트레스 받아!", "en": "The *dead*line is so *stress*ful!", "ew": [["The *dead*·line", "마감"], ["is so", "정말 ~하다"], ["*stress*·ful", "스트레스 주는"]], "note": "nakaka- + 영어 = 그 느낌을 주는: nakaka-stress, nakaka-excite, nakaka-bore. 구어에선 nakaka-를 naka-로 줄이기도 해요(naka-stress)."}, {"tl": "Na-ghost akó ni Mark.", "pron": "나 *고*스트 아*코* 니 *마*르크", "w": [["na-ghost", "나 *고*스트", "잠수 당했다 (na- + ghost, 슬랭)"], ["akó", "아*코*", "나"], ["ni", "니", "~에 의해 (사람 이름)"], ["Mark", "*마*르크", "마크"]], "ko": "Mark한테 잠수 당했어.", "en": "Mark *ghost*ed me.", "ew": [["*Mark*", "마크"], ["*ghost*·ed", "잠수 탔다, 연락 끊었다"], ["me", "나에게"]], "note": "ghost = 갑자기 연락을 끊다. na- + 영어 + ni = ~에게 ~당했다: na-seen ako ni Ana(Ana가 읽씹했어)."}, {"tl": "Ay, ganern?", "pron": "아이, 가*네*른?", "w": [["ay", "아이", "아, 어머 (감탄사)"], ["ganern", "가*네*른", "그렇구나, 그래? ← ganoón (게이 은어식 변형, 슬랭)"]], "ko": "아, 그래?", "en": "Oh, *real*ly?", "ew": [["Oh", "아"], ["*real*·ly", "정말"]], "note": "ganoon(그렇게)을 장난스럽게 바꾼 말. 친구끼리 놀라거나 놀릴 때 써요. 비슷한 말: Ay, talaga?(아, 진짜?). 강세 표기는 사전에 없어요."}, {"tl": "Petsa de peligro na kasi.", "pron": "*펫*사 데 펠*리*그로 나 *카*시", "w": [["petsa de peligro", "*펫*사 데 펠*리*그로", "월급 직전 쪼들리는 시기 (스페인어 '위험한 날짜')"], ["na", "나", "이제"], ["kasi", "*카*시", "~라서 (이유)"]], "ko": "월급 전이라 쪼들려서 그래.", "en": "It's *right* be*fore* *pay*day, *that's* why.", "ew": [["It's", "~이다"], ["*right* be·*fore*", "바로 전"], ["*pay*·day", "월급날"], ["*that's* why", "그래서 그래"]], "note": "월급날(15일·말일) 며칠 전, 돈이 바닥나는 시기를 농담처럼 부르는 말. 외식 거절할 때 딱이에요."}, {"tl": "Arat na, besh!", "pron": "아*랏* 나, *베*시!", "w": [["arat", "아*랏*", "가자 ← tara 거꾸로 (슬랭)"], ["na", "나", "이제"], ["besh", "*베*시", "절친 ← bestfriend (슬랭)"]], "ko": "친구야, 이제 가자!", "en": "Let's *go*, *bes*tie!", "ew": [["Let's *go*", "가자"], ["*bes*·tie", "절친"]], "note": "besh / beshie = 친한 친구(주로 여성끼리). 거꾸로 말하기: tara → arat, lodi(idol), werpa(power). 친구끼리만 쓰는 슬랭이에요."}];
+
+const Q = [{"scene": "단톡방에 친구 Jen이 \"요즘 어때?\" 하고 물어요. 금요일 마감인 보고서가 산더미예요.", "ask": "마감 때문에 스트레스 받는다고 해요.", "opts": [["Nakaka-excite ang deadline!", "\"마감이 너무 설레!\"예요. 반대예요."], ["Nakaka-stress ang deadline!", "정답! nakaka-stress = 스트레스 받게 하는(Taglish)."], ["Tapos na ang deadline!", "\"마감 끝났어!\"예요."]], "a": 1, "label": "장면 1"}, {"scene": "친구 Bea가 썸 타던 Mark 이야기를 해요. Mark가 일주일째 답장이 없대요.", "ask": "Bea가 할 말: Mark한테 잠수 당했어.", "opts": [["Na-ghost ako ni Mark.", "정답! na-ghost = 잠수 당했다, ni Mark = Mark에게."], ["Na-ghost ko si Mark.", "\"내가 Mark를 잠수 탔어\"예요. 반대예요."], ["Nag-chat kami ni Mark buong gabi.", "\"Mark랑 밤새 채팅했어\"예요."]], "a": 0, "label": "장면 2"}, {"scene": "Jen이 \"사실 Mark 여자친구 있대\"라고 폭로해요.", "line": ["May girlfriend na pala si Mark!", "Mark 여자친구 있었대!"], "ask": "장난스럽게 '아, 그래?' 하고 반응해요.", "opts": [["Arat na!", "\"가자!\"예요. 리액션이 아니에요."], ["Keri lang.", "\"괜찮아, 할 만해\"예요."], ["Ay, ganern?", "정답! ganern = 그래?(ganoon의 장난스러운 변형)."]], "a": 2, "label": "장면 3"}, {"scene": "Jen이 오늘 저녁 비싼 뷔페에 가자고 해요. 오늘은 28일, 지갑이 텅 비었어요.", "line": ["Buffet tayo mamaya?", "이따 뷔페 갈래?"], "ask": "월급 전이라 쪼들려서 그렇다고 거절해요.", "opts": [["Sahod na kasi!", "\"월급날이라서!\"예요. 그럼 가야죠!"], ["Petsa de peligro na kasi.", "정답! petsa de peligro = 월급 전 쪼들리는 시기, kasi = ~라서."], ["Busog pa kasi ako.", "\"아직 배불러서\"예요. 이유가 달라요."]], "a": 1, "label": "장면 4"}, {"scene": "결국 저렴한 노점 음식으로 가기로 했어요. Bea가 출발하자고 외쳐요.", "ask": "Bea가 할 말: 친구야, 이제 가자!", "opts": [["Arat na, besh!", "정답! arat = 가자(tara 거꾸로), besh = 절친."], ["Uwi na ako, besh.", "\"나 집에 갈래\"예요."], ["Hintay ka lang, besh.", "\"좀 기다려\"예요."]], "a": 0, "label": "장면 5"}, {"ask": "'Na-seen ako ni Ana.'는 무슨 뜻일까요?", "opts": [["Ana가 나를 봤어", "직접 봤다는 Nakita ako ni Ana.예요."], ["Ana가 내 메시지를 읽씹했어", "정답! na-seen = 메시지를 읽고 답이 없음(Taglish)."], ["Ana를 만났어", "만났다는 Nagkita kami ni Ana.예요."]], "a": 1, "label": "단어 체크 6", "scene": ""}, {"ask": "'arat'은 어떤 말을 거꾸로 한 걸까요?", "opts": [["tara (가자)", "정답! ta-ra → a-rat. 거꾸로 말하기 슬랭이에요."], ["tarat (단단한)", "그런 말은 없어요."], ["atar (예전)", "그런 말은 없어요."]], "a": 0, "label": "단어 체크 7", "scene": ""}, {"ask": "'Huwag mo nang isipin 'yon.'은 무슨 뜻일까요?", "opts": [["그거 꼭 기억해", "기억하다는 tandaan이에요."], ["그거 생각해 봤어?", "질문이 아니에요."], ["그거 이제 신경 쓰지 마", "정답! huwag ... na = 이제 ~하지 마, isipin = 생각하다."]], "a": 2, "label": "🔁 복습 8 (#57)", "scene": ""}];
+const WIN_MSG="🎉 미션 성공! 스트레스·잠수·리액션·월급 전·besh까지, 단톡방 인싸 📱";
+const LOSE_MSG="조금만 더! 한 번 더 풀면 필리핀 친구들 단톡방도 다 읽혀요 💬";
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function mk(s){return esc(s).replace(/\*([^*]+)\*/g,'<b class="st">$1</b>')}
+const LEGEND=`<div class="legend"><div class="lt">🔤 강세 읽는 법</div><ul>
+ <li>부호 없음 → 끝에서 두 번째 음절을 강하게 (kaibigan, tayo)</li>
+ <li><b>á</b> → 그 음절을 강하게 (kamí, siyá)</li>
+ <li><b>à</b> → 끝에서 두 번째를 강하게 + 끝을 목에서 짧게 끊기 (batà 아이)</li>
+ <li><b>â</b> → 마지막 음절을 강하게 + 끝을 끊기 (pô, basâ 젖은)</li>
+ <li>발음·영어의 <b class="st">밑줄 글자</b> = 강하게 읽는 음절 · <b>ㅅ</b> = 끊는 소리 (문장 중간에선 거의 안 들려요)</li>
+</ul><div class="lm">학습지는 실제 생활 글처럼 부호 없이 나와요.</div></div>`;
+
+/* tabs */
+const tabCards=document.getElementById('tabCards'), tabQuiz=document.getElementById('tabQuiz');
+const pCards=document.getElementById('cards'), pQuiz=document.getElementById('quiz');
+function setTab(name){
+  const quiz=name==='quiz';
+  tabCards.setAttribute('aria-selected',String(!quiz)); tabQuiz.setAttribute('aria-selected',String(quiz));
+  pCards.hidden=quiz; pQuiz.hidden=!quiz;
+}
+tabCards.addEventListener('click',()=>{location.hash='cards'});
+tabQuiz.addEventListener('click',()=>{location.hash='quiz'});
+window.addEventListener('hashchange',()=>setTab(location.hash==='#quiz'?'quiz':'cards'));
+setTab(location.hash==='#quiz'?'quiz':'cards');
+
+/* sentence cards */
+pCards.innerHTML=LEGEND+CARDS.map((c,n)=>`<article class="sent">
+  <div class="no">문장 ${n+1}</div>
+  <h2>${mk(c.tl)}</h2>
+  <div class="pron">🔊 ${mk(c.pron)}</div>
+  <div class="tw"><table><thead><tr><th>따갈로그</th><th>발음</th><th>뜻</th></tr></thead>
+   <tbody>${c.w.map(r=>`<tr><td>${mk(r[0])}</td><td>${mk(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>
+  <div class="tr"><span>💬 ${esc(c.ko)}</span><span class="en">🇺🇸 ${mk(c.en)}</span></div>
+  <div class="tw"><table><thead><tr><th>English</th><th>뜻</th></tr></thead>
+   <tbody>${c.ew.map(r=>`<tr><td>${mk(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>
+  ${c.note?`<div class="note">${esc(c.note)}</div>`:''}
+</article>`).join('')+`<button class="next" id="toQuiz">✏️ 학습지 풀러 가기</button>`;
+document.getElementById('toQuiz').addEventListener('click',()=>{location.hash='quiz';window.scrollTo({top:0,behavior:'smooth'})});
+
+/* quiz */
+let i=0, score=0, res=[];
+const card=document.getElementById('card'), prog=document.getElementById('progress');
+function drawProgress(){prog.innerHTML=Q.map((_,k)=>`<span class="${res[k]===true?'ok':res[k]===false?'bad':k===i?'now':''}"></span>`).join('')}
+function show(){
+  drawProgress();
+  if(i>=Q.length) return finish();
+  const q=Q[i];
+  card.innerHTML=`<div class="qlabel">${esc(q.label)} <span style="color:var(--muted);font-size:14px">/ ${Q.length}</span></div>
+   ${q.scene?`<p class="scene">${esc(q.scene)}</p>`:''}
+   ${q.line?`<div class="line">🗣️ <b>${esc(q.line[0])}</b><small>${esc(q.line[1])}</small></div>`:''}
+   <p class="ask">${esc(q.ask)}</p>
+   <div class="opts">${q.opts.map((o,k)=>`<button class="opt" id="opt${k}" data-k="${k}"><span class="k">${'ABC'[k]}</span><span>${esc(o[0])}</span></button>`).join('')}</div>
+   <div id="fb"></div>`;
+  card.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.k)));
+}
+function pick(k){
+  const q=Q[i], ok=k===q.a;
+  res[i]=ok; if(ok) score++;
+  card.querySelectorAll('.opt').forEach((b,n)=>{b.disabled=true;
+    if(n===q.a) b.classList.add('ok'); else if(n===k) b.classList.add('bad'); else b.classList.add('dim');});
+  const fb=document.getElementById('fb');
+  fb.innerHTML=ok
+    ? `<div class="fb ok"><div class="t">⭕ 정답이에요!</div><p>${esc(q.opts[k][1].replace(/^정답! /,''))}</p></div>`
+    : `<div class="fb bad"><div class="t">❌ 아쉬워요</div><p><b>${esc(q.opts[k][0])}</b> → ${esc(q.opts[k][1])}</p><p>정답은 <b>${'ABC'[q.a]}) ${esc(q.opts[q.a][0])}</b> · ${esc(q.opts[q.a][1].replace(/^정답! /,''))}</p></div>`;
+  fb.insertAdjacentHTML('beforeend',`<button class="next" id="nextBtn" style="width:100%;margin-top:12px">${i===Q.length-1?'결과 보기':'다음 문제 →'}</button>`);
+  drawProgress();
+  const nb=document.getElementById('nextBtn'); nb.addEventListener('click',()=>{i++;show();window.scrollTo({top:0,behavior:'smooth'})}); nb.focus({preventScroll:true});
+}
+function finish(){
+  const win=score>=7;
+  card.classList.add('result');
+  card.innerHTML=`<div class="qlabel">미션 결과</div>
+   <div class="big">${score}<small> / ${Q.length}</small></div>
+   <p style="margin:0;font-weight:700">${win?WIN_MSG:LOSE_MSG}</p>
+   <div class="review">${Q.map((q,k)=>`<div><span>${res[k]?'⭕':'❌'}</span><span>${esc(q.label)} · ${esc(q.opts[q.a][0])}</span></div>`).join('')}</div>
+   <button class="next" id="again" style="width:100%">다시 풀기</button>`;
+  document.getElementById('again').addEventListener('click',()=>{i=0;score=0;res=[];card.classList.remove('result');show()});
+}
+show();
+</script>
+
+
+<style>.tlnav{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;gap:8px;max-width:560px;margin:0 auto;padding:10px 16px;background:var(--bg,#f3f5fb);font:700 15px "Noto Sans KR",sans-serif}
+.tlnav a{color:var(--accent,#1f4fa8);text-decoration:none;padding:6px 4px}</style>
+<script>
+(function(){
+  var N=58;
+  var nav=document.createElement('nav');nav.className='tlnav';
+  nav.innerHTML='<a href="../index.html">← 목록</a>'+(N<100?'<a href="059.html">다음 #'+(N+1)+' →</a>':'');
+  document.body.prepend(nav);
+  try{localStorage.setItem('tl-last',N)}catch(e){}
+  if(typeof finish==='function'){
+    var f=finish;
+    finish=function(){f();try{
+      var k='tl-'+N,o=JSON.parse(localStorage.getItem(k)||'{}');
+      localStorage.setItem(k,JSON.stringify({score:score,total:Q.length,best:Math.max(o.best||0,score),t:Date.now()}));
+    }catch(e){}};
+  }
+})();
+</script>
+</body></html>

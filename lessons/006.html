@@ -1,0 +1,298 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>따갈로그 #6 교통·길 묻기</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: one centered workbook; tabs switch between sentence cards and the one-question-at-a-time quiz */
+:root{
+  --bg:#f3f5fb; --card:#ffffff; --fg:#1b2238; --muted:#5d6680; --line:#dfe3ef;
+  --accent:#1f4fa8; --sun:#f2b705;
+  --ok:#1d8a52; --ok-bg:#e4f5ec; --bad:#c23a32; --bad-bg:#fbe9e7;
+  --display:"Jua","Noto Sans KR",system-ui,sans-serif;
+  --body:"Noto Sans KR",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11152a; --card:#1a2038; --fg:#e8ebf5; --muted:#9aa3bd; --line:#2c3454;
+  --accent:#7ea6ff; --sun:#f5c638;
+  --ok:#5fd394; --ok-bg:#183527; --bad:#ff8a80; --bad-bg:#3a1d1d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11152a; --card:#1a2038; --fg:#e8ebf5; --muted:#9aa3bd; --line:#2c3454;
+  --accent:#7ea6ff; --sun:#f5c638;
+  --ok:#5fd394; --ok-bg:#183527; --bad:#ff8a80; --bad-bg:#3a1d1d; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:560px;margin:0 auto;padding-block:20px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-direction:column;gap:4px}
+.eyebrow{font-size:13px;letter-spacing:.06em;color:var(--muted)}
+h1{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.25;margin:0;text-wrap:balance}
+h1 .num{color:var(--accent)}
+.mission{font-size:15px;color:var(--muted)}
+.tabs{display:flex;gap:4px;background:var(--line);border-radius:12px;padding:4px}
+.tab{flex:1;font:inherit;font-weight:700;font-size:15px;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:10px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--card);color:var(--accent)}
+.tab:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.panel{display:flex;flex-direction:column;gap:16px}
+/* sentence cards */
+.sent{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.sent .no{font-family:var(--display);font-size:15px;color:var(--accent)}
+.sent h2{font-family:var(--display);font-weight:400;font-size:23px;line-height:1.3;margin:0}
+.pron{color:var(--muted);font-size:15px}
+.tw{overflow-x:auto}
+.tw table{width:100%;border-collapse:collapse;font-size:14px}
+.tw th{text-align:left;font-weight:500;font-size:12px;letter-spacing:.04em;color:var(--muted);padding:4px 8px;border-bottom:1.5px solid var(--line)}
+.tw td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tw td:first-child{font-weight:700;white-space:nowrap}
+.tr{display:flex;flex-direction:column;gap:2px;background:var(--bg);border-radius:10px;padding:10px 12px;font-size:15px}
+.tr .en{color:var(--muted)}
+.note{font-size:14px;color:var(--fg);border-left:3px solid var(--sun);padding-left:10px}
+/* quiz */
+.progress{display:flex;gap:4px}
+.progress span{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.progress span.ok{background:var(--ok)} .progress span.bad{background:var(--bad)} .progress span.now{background:var(--sun)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.qlabel{font-family:var(--display);font-size:17px;color:var(--accent)}
+.scene{margin:0;font-size:16px}
+.line{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:15px}
+.line b{font-weight:700}
+.line small{display:block;color:var(--muted);font-size:13px}
+.ask{font-weight:700;margin:0}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;
+  font:inherit;color:var(--fg);background:var(--card);border:1.5px solid var(--line);border-radius:12px;
+  padding:13px 14px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.opt .k{font-family:var(--display);font-size:17px;color:var(--muted);min-width:20px}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt.dim{opacity:.55}
+.fb{border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.fb.ok{background:var(--ok-bg)} .fb.bad{background:var(--bad-bg)}
+.fb .t{font-family:var(--display);font-size:20px}
+.fb.ok .t{color:var(--ok)} .fb.bad .t{color:var(--bad)}
+.fb p{margin:0;font-size:15px}
+.next{font:inherit;font-weight:700;border:0;border-radius:12px;padding:14px;background:var(--accent);color:var(--card);cursor:pointer}
+.next:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.result{text-align:center;align-items:center}
+.big{font-family:var(--display);font-size:56px;line-height:1;color:var(--accent)}
+.big small{font-size:24px;color:var(--muted)}
+.review{width:100%;text-align:left;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.review div{display:flex;gap:8px}
+.tip{font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:12px 14px}
+.st{font-weight:700;color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.legend{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;display:flex;flex-direction:column;gap:6px}
+.legend .lt{font-family:var(--display);font-size:16px;color:var(--accent)}
+.legend ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
+.legend .lm{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">오늘의 따갈로그 · 11월 16일</div>
+    <h1><span class="num">#6</span> 교통·길 묻기 미션</h1>
+    <div class="mission">🚌 처음으로 혼자 지프니 타고 마카티까지! 내릴 곳에서 세우고, 타는 곳 묻고, 요금 내고, 길까지 알려 주기!</div>
+  </header>
+  <div class="tabs" role="tablist">
+    <button class="tab" id="tabCards" role="tab" aria-selected="true" aria-controls="cards">📖 문장 카드</button>
+    <button class="tab" id="tabQuiz" role="tab" aria-selected="false" aria-controls="quiz">✏️ 학습지</button>
+  </div>
+  <section class="panel" id="cards" role="tabpanel"></section>
+  <section class="panel" id="quiz" role="tabpanel" hidden>
+    <div class="progress" id="progress"></div>
+    <div class="card" id="card"></div>
+  </section>
+  <div class="tip">💡 지프니에서 기사님 손이 안 닿으면 옆 사람에게 <b>"Paabot po"</b>(전달해 주세요)라며 요금을 건네면 돼요. 거스름돈(<b>sukli</b>)도 승객들 손을 타고 돌아와요. 잔돈을 미리 준비하면 훨씬 편해요.</div>
+</div>
+
+<script>
+/* 문장 카드(강세 표기): tl 문장(tuldik), pron 발음(*강세*), w [따갈로그, 발음, 뜻], ko, en(*강세*), ew [English, 뜻], note */
+const CARDS = [
+ {tl:"Para pô!", pron:"*파*라 포ㅅ!",
+  w:[["para","*파*라","세워 주세요 (탈것을 멈출 때)"],["pô","포ㅅ","존댓말 불변화사"]],
+  ko:"(여기서) 세워 주세요!", en:"*Stop* *here*, *please*!",
+  ew:[["*Stop*","세우다, 멈추다"],["*here*","여기"],["*please*","부탁해요 (공손)"]],
+  note:"지프니·버스에서 내릴 때 외치는 말. 기사님께는 po를 붙이면 공손하고, 그냥 'Para!'만 해도 통해요. 스페인어 parar(멈추다)에서 온 말이에요."},
+ {tl:"Saán pô ang sakayán papuntang Makati?", pron:"사*안* 포 앙 사카*얀* 파*푼*탕 마*카*티?",
+  w:[["saán","사*안*","어디"],["pô","포ㅅ","존댓말 불변화사"],["ang","앙","주제 표지어"],["sakayán","사카*얀*","타는 곳 ← sakáy(타다) + -an(장소)"],["papunta + -ng","파*푼*탕","~로 가는 ← punta(가다) + 연결사 -ng"],["Makati","마*카*티","마카티 (지명)"]],
+  ko:"마카티 가는 차 타는 곳이 어디예요?", en:"*Where* is the *stop* for *rides* to Ma*ka*ti?",
+  ew:[["*Where*","어디"],["is","~이다, 있다"],["the","그 (정관사)"],["*stop*","정류장, 타는 곳"],["for","~을 위한"],["*rides*","차편, 탈것"],["to","~로"],["Ma·*ka*·ti","마카티"]],
+  note:"존댓말: 처음 보는 경비원·행인에게 묻는 말이라 po를 넣어요. sakayan은 지프니·UV 익스프레스·트라이시클 타는 곳을 두루 가리켜요."},
+ {tl:"Bayad pô.", pron:"*바*야드 포ㅅ",
+  w:[["bayad","*바*야드","요금, 지불"],["pô","포ㅅ","존댓말 불변화사"]],
+  ko:"요금 여기 있어요.", en:"*Here*'s my *fare*.",
+  ew:[["*Here*'s (Here is)","여기 ~ 있다"],["my","나의"],["*fare*","(교통) 요금"]],
+  note:"지프니에서 돈을 앞쪽 승객이나 기사님께 건네며 하는 말이에요. 몇 명분인지 말할 땐 'Bayad po, dalawa'(두 명이요)처럼 덧붙여요."},
+ {tl:"Diretso lang pô, tapos kanán.", pron:"디*레*초 랑 포ㅅ, *타*포스 카*난*",
+  w:[["diretso","디*레*초","곧장, 직진"],["lang","랑","그냥, ~만"],["pô","포ㅅ","존댓말 불변화사"],["tapos","*타*포스","그다음에 (구어 접속어)"],["kanán","카*난*","오른쪽"]],
+  ko:"그냥 쭉 가시다가 오른쪽으로 가세요.", en:"Just go *straight*, then *turn* *right*.",
+  ew:[["Just","그냥"],["go","가다"],["*straight*","곧장"],["then","그다음에"],["*turn*","돌다, 꺾다"],["*right*","오른쪽"]],
+  note:"diretso는 deretso로도 많이 적어요(둘 다 흔함). 왼쪽은 kaliwa. tapos는 구어체이고, 격식체로는 pagkatapos를 써요. '끝난'이라는 뜻의 tapós는 강세가 뒤에 와요."},
+ {tl:"Malapit lang pô ba dito?", pron:"말*라*핏 랑 포 바 *디*토?",
+  w:[["malapit","말*라*핏","가까운"],["lang","랑","그냥, ~정도 (말을 부드럽게)"],["pô","포ㅅ","존댓말 불변화사"],["ba","바","의문 표시 불변화사"],["dito","*디*토","여기(에서)"]],
+  ko:"여기서 가까운가요?", en:"Is it *near* *here*?",
+  ew:[["Is","~이니"],["it","그것"],["*near*","가까이에"],["*here*","여기"]],
+  note:"표준 규칙으로는 모음 뒤에서 dito가 rito로 바뀌지만(Malapit lang po ba rito?), 일상 대화에선 dito가 훨씬 흔해요. 반대말 '먼'은 malayo."}
+];
+/* 강세 표기 전 원본 (화면에는 쓰지 않음) */
+const CARDS_PLAIN = [
+ {tl:"Para po!", pron:"파라 포!",
+  w:[["para","파라","세워 주세요 (탈것을 멈출 때)"],["po","포","존댓말 불변화사"]],
+  ko:"(여기서) 세워 주세요!", en:"Stop here, please!",
+  ew:[["Stop","세우다, 멈추다"],["here","여기"],["please","부탁해요 (공손)"]],
+  note:"지프니·버스에서 내릴 때 외치는 말. 기사님께는 po를 붙이면 공손하고, 그냥 'Para!'만 해도 통해요. 스페인어 parar(멈추다)에서 온 말이에요."},
+ {tl:"Saan po ang sakayan papuntang Makati?", pron:"사안 포 앙 사카얀 파푼탕 마카티?",
+  w:[["saan","사안","어디"],["po","포","존댓말 불변화사"],["ang","앙","주제 표지어"],["sakayan","사카얀","타는 곳 ← sakay(타다) + -an(장소)"],["papunta + -ng","파푼탕","~로 가는 ← punta(가다) + 연결사 -ng"],["Makati","마카티","마카티 (지명)"]],
+  ko:"마카티 가는 차 타는 곳이 어디예요?", en:"Where is the stop for rides to Makati?",
+  ew:[["Where","어디"],["is","~이다, 있다"],["the","그 (정관사)"],["stop","정류장, 타는 곳"],["for","~을 위한"],["rides","차편, 탈것"],["to","~로"],["Makati","마카티"]],
+  note:"존댓말: 처음 보는 경비원·행인에게 묻는 말이라 po를 넣어요. sakayan은 지프니·UV 익스프레스·트라이시클 타는 곳을 두루 가리켜요."},
+ {tl:"Bayad po.", pron:"바야드 포",
+  w:[["bayad","바야드","요금, 지불"],["po","포","존댓말 불변화사"]],
+  ko:"요금 여기 있어요.", en:"Here's my fare.",
+  ew:[["Here's (Here is)","여기 ~ 있다"],["my","나의"],["fare","(교통) 요금"]],
+  note:"지프니에서 돈을 앞쪽 승객이나 기사님께 건네며 하는 말이에요. 몇 명분인지 말할 땐 'Bayad po, dalawa'(두 명이요)처럼 덧붙여요."},
+ {tl:"Diretso lang po, tapos kanan.", pron:"디레초 랑 포, 타포스 카난",
+  w:[["diretso","디레초","곧장, 직진"],["lang","랑","그냥, ~만"],["po","포","존댓말 불변화사"],["tapos","타포스","그다음에 (구어 접속어)"],["kanan","카난","오른쪽"]],
+  ko:"그냥 쭉 가시다가 오른쪽으로 가세요.", en:"Just go straight, then turn right.",
+  ew:[["Just","그냥"],["go","가다"],["straight","곧장"],["then","그다음에"],["turn","돌다, 꺾다"],["right","오른쪽"]],
+  note:"diretso는 deretso로도 많이 적어요(둘 다 흔함). 왼쪽은 kaliwa. tapos는 구어체이고, 격식체로는 pagkatapos를 써요."},
+ {tl:"Malapit lang po ba dito?", pron:"말라핏 랑 포 바 디토?",
+  w:[["malapit","말라핏","가까운"],["lang","랑","그냥, ~정도 (말을 부드럽게)"],["po","포","존댓말 불변화사"],["ba","바","의문 표시 불변화사"],["dito","디토","여기(에서)"]],
+  ko:"여기서 가까운가요?", en:"Is it near here?",
+  ew:[["Is","~이니"],["it","그것"],["near","가까이에"],["here","여기"]],
+  note:"표준 규칙으로는 모음 뒤에서 dito가 rito로 바뀌지만(Malapit lang po ba rito?), 일상 대화에선 dito가 훨씬 흔해요. 반대말 '먼'은 malayo."}
+];
+
+const Q = [
+ {label:"장면 1", scene:"집 앞에서 트라이시클을 타고 큰길 지프니 정류장 앞까지 왔어요. 여기서 내리고 싶어요.", ask:"기사님께 뭐라고 할까요?",
+  opts:[["Bayad po.","\"요금 여기 있어요\"예요. 돈은 내릴 때 따로 드리고, 먼저 차를 세워 달라고 해야 해요."],
+        ["Para po!","정답! \"세워 주세요!\" para = 탈것을 세울 때 쓰는 말, po = 존댓말."],
+        ["Diretso lang po.","\"그냥 쭉 가 주세요\"예요. 내리고 싶은데 계속 가 버려요!"]], a:1},
+ {label:"장면 2", scene:"큰길에 내렸는데, 마카티 가는 지프니를 어디서 타는지 모르겠어요. 근처 경비원 Kuya에게 물어봐요.", ask:"알맞은 질문은?",
+  opts:[["Saan po ang sakayan papuntang Makati?","정답! \"마카티 가는 차 타는 곳이 어디예요?\" saan = 어디, sakayan = 타는 곳, papunta + -ng = ~로 가는."],
+        ["Magkano po ang pamasahe papuntang Makati?","\"마카티까지 요금이 얼마예요?\"예요. 지금 궁금한 건 요금이 아니라 타는 곳이에요."],
+        ["Taga-Makati po ako.","\"저는 마카티 출신이에요\"예요. 질문이 아니라 자기소개가 돼요."]], a:0},
+ {label:"장면 3", scene:"마카티행 지프니에 탔어요! 기사님이 멀리 있어서, 앞자리 승객에게 요금 동전을 건네요.", ask:"돈을 건네며 하는 말은?",
+  opts:[["Para po!","\"세워 주세요!\"예요. 방금 탔는데 기사님이 차를 세워 버려요."],
+        ["Salamat po sa tulong ninyo.","\"도와주셔서 감사합니다\"(#1)예요. 돈을 건넬 때 쓰는 정해진 말은 따로 있어요."],
+        ["Bayad po.","정답! \"요금 여기 있어요.\" bayad = 요금·지불. 지프니에서 돈을 건넬 때 쓰는 표현이에요."]], a:2},
+ {label:"장면 4", scene:"마카티에 도착해 내렸어요. 한 아주머니가 길을 물어요. 지도 앱을 보니 쭉 가다가 오른쪽으로 꺾으면 돼요.",
+  line:["Saan po ang Ayala Avenue?","Ayala Avenue가 어디예요?"], ask:"길을 알려 드려요.",
+  opts:[["Diretso lang po, tapos kaliwa.","\"쭉 가시다가 왼쪽이에요\"예요. kaliwa는 왼쪽! 지도에선 오른쪽이에요."],
+        ["Diretso lang po, tapos kanan.","정답! \"쭉 가시다가 오른쪽이에요.\" diretso = 직진, tapos = 그다음에, kanan = 오른쪽."],
+        ["Kanan po, tapos diretso lang.","\"오른쪽으로 가신 다음 쭉 가세요\"예요. 순서가 거꾸로라 길을 잘못 알려 드리게 돼요."]], a:1},
+ {label:"장면 5", scene:"이제 내 목적지 Greenbelt로 가요. 걸어가도 될지, sari-sari 가게 아저씨에게 물어봐요.", ask:"\"여기서 가까운지\" 물어볼까요?",
+  opts:[["Malapit lang po ba dito?","정답! \"여기서 가까운가요?\" malapit = 가까운, ba = 예/아니오 질문 표시, dito = 여기."],
+        ["Malapit lang po dito.","\"여기서 가까워요\"예요. ba가 없어서 질문이 아니라 알려 주는 말이 돼요."],
+        ["Saan po ang sakayan papuntang Makati?","\"마카티 가는 차 타는 곳이 어디예요?\"예요. 이미 마카티에 와 있어요!"]], a:0},
+ {label:"단어 체크 6", scene:"", ask:"'Diretso lang po, tapos kanan.'에서 tapos의 뜻은?",
+  opts:[["끝났다","'Tapos na'처럼 '끝났다'라는 뜻도 있지만, 이 문장에선 두 동작을 잇는 말이에요."],["오른쪽","오른쪽은 kanan이에요."],["그다음에","정답! tapos = 그러고 나서, 그다음에 (구어). 격식체로는 pagkatapos."]], a:2},
+ {label:"단어 체크 7", scene:"", ask:"'Malapit lang po ba dito?'에서 ba의 역할은?",
+  opts:[["예/아니오 질문 표시","정답! ba를 넣으면 평서문이 예/아니오 질문이 돼요. 대명사·po 뒤에 와요."],["'여기'라는 장소","'여기'는 dito예요."],["'그냥, ~만'의 뜻","그 뜻은 lang이에요."]], a:0},
+ {label:"🔁 복습 8 (#5)", scene:"", ask:"'Pahingi po ng tubig.'은 무슨 뜻일까요?",
+  opts:[["얼음 빼 주세요","얼음 빼 달라는 말은 Walang yelo po.예요."],["물 좀 주세요","정답! pahingi(좀 주세요 ← hingi 청하다) + ng tubig(물을)."],["배불러요","배부르다는 말은 Busog na ako.예요."]], a:1}
+];
+const WIN_MSG="🎉 미션 성공! 지프니 타고 마카티 Greenbelt까지 무사히 도착 🚌";
+const LOSE_MSG="조금만 더! 한 번 더 풀면 지프니 달인이 될 거예요 🛺";
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function mk(s){return esc(s).replace(/\*([^*]+)\*/g,'<b class="st">$1</b>')}
+const LEGEND=`<div class="legend"><div class="lt">🔤 강세 읽는 법</div><ul>
+ <li>부호 없음 → 끝에서 두 번째 음절을 강하게 (kaibigan, tayo)</li>
+ <li><b>á</b> → 그 음절을 강하게 (kamí, siyá)</li>
+ <li><b>à</b> → 끝에서 두 번째를 강하게 + 끝을 목에서 짧게 끊기 (batà 아이)</li>
+ <li><b>â</b> → 마지막 음절을 강하게 + 끝을 끊기 (pô, basâ 젖은)</li>
+ <li>발음·영어의 <b class="st">밑줄 글자</b> = 강하게 읽는 음절 · <b>ㅅ</b> = 끊는 소리 (문장 중간에선 거의 안 들려요)</li>
+</ul><div class="lm">학습지는 실제 생활 글처럼 부호 없이 나와요.</div></div>`;
+
+/* tabs */
+const tabCards=document.getElementById('tabCards'), tabQuiz=document.getElementById('tabQuiz');
+const pCards=document.getElementById('cards'), pQuiz=document.getElementById('quiz');
+function setTab(name){
+  const quiz=name==='quiz';
+  tabCards.setAttribute('aria-selected',String(!quiz)); tabQuiz.setAttribute('aria-selected',String(quiz));
+  pCards.hidden=quiz; pQuiz.hidden=!quiz;
+}
+tabCards.addEventListener('click',()=>{location.hash='cards'});
+tabQuiz.addEventListener('click',()=>{location.hash='quiz'});
+window.addEventListener('hashchange',()=>setTab(location.hash==='#quiz'?'quiz':'cards'));
+setTab(location.hash==='#quiz'?'quiz':'cards');
+
+/* sentence cards */
+pCards.innerHTML=LEGEND+CARDS.map((c,n)=>`<article class="sent">
+  <div class="no">문장 ${n+1}</div>
+  <h2>${mk(c.tl)}</h2>
+  <div class="pron">🔊 ${mk(c.pron)}</div>
+  <div class="tw"><table><thead><tr><th>따갈로그</th><th>발음</th><th>뜻</th></tr></thead>
+   <tbody>${c.w.map(r=>`<tr><td>${mk(r[0])}</td><td>${mk(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>
+  <div class="tr"><span>💬 ${esc(c.ko)}</span><span class="en">🇺🇸 ${mk(c.en)}</span></div>
+  <div class="tw"><table><thead><tr><th>English</th><th>뜻</th></tr></thead>
+   <tbody>${c.ew.map(r=>`<tr><td>${mk(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>
+  ${c.note?`<div class="note">${esc(c.note)}</div>`:''}
+</article>`).join('')+`<button class="next" id="toQuiz">✏️ 학습지 풀러 가기</button>`;
+document.getElementById('toQuiz').addEventListener('click',()=>{location.hash='quiz';window.scrollTo({top:0,behavior:'smooth'})});
+
+/* quiz */
+let i=0, score=0, res=[];
+const card=document.getElementById('card'), prog=document.getElementById('progress');
+function drawProgress(){prog.innerHTML=Q.map((_,k)=>`<span class="${res[k]===true?'ok':res[k]===false?'bad':k===i?'now':''}"></span>`).join('')}
+function show(){
+  drawProgress();
+  if(i>=Q.length) return finish();
+  const q=Q[i];
+  card.innerHTML=`<div class="qlabel">${esc(q.label)} <span style="color:var(--muted);font-size:14px">/ ${Q.length}</span></div>
+   ${q.scene?`<p class="scene">${esc(q.scene)}</p>`:''}
+   ${q.line?`<div class="line">🗣️ <b>${esc(q.line[0])}</b><small>${esc(q.line[1])}</small></div>`:''}
+   <p class="ask">${esc(q.ask)}</p>
+   <div class="opts">${q.opts.map((o,k)=>`<button class="opt" id="opt${k}" data-k="${k}"><span class="k">${'ABC'[k]}</span><span>${esc(o[0])}</span></button>`).join('')}</div>
+   <div id="fb"></div>`;
+  card.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.k)));
+}
+function pick(k){
+  const q=Q[i], ok=k===q.a;
+  res[i]=ok; if(ok) score++;
+  card.querySelectorAll('.opt').forEach((b,n)=>{b.disabled=true;
+    if(n===q.a) b.classList.add('ok'); else if(n===k) b.classList.add('bad'); else b.classList.add('dim');});
+  const fb=document.getElementById('fb');
+  fb.innerHTML=ok
+    ? `<div class="fb ok"><div class="t">⭕ 정답이에요!</div><p>${esc(q.opts[k][1].replace(/^정답! /,''))}</p></div>`
+    : `<div class="fb bad"><div class="t">❌ 아쉬워요</div><p><b>${esc(q.opts[k][0])}</b> → ${esc(q.opts[k][1])}</p><p>정답은 <b>${'ABC'[q.a]}) ${esc(q.opts[q.a][0])}</b> · ${esc(q.opts[q.a][1].replace(/^정답! /,''))}</p></div>`;
+  fb.insertAdjacentHTML('beforeend',`<button class="next" id="nextBtn" style="width:100%;margin-top:12px">${i===Q.length-1?'결과 보기':'다음 문제 →'}</button>`);
+  drawProgress();
+  const nb=document.getElementById('nextBtn'); nb.addEventListener('click',()=>{i++;show();window.scrollTo({top:0,behavior:'smooth'})}); nb.focus({preventScroll:true});
+}
+function finish(){
+  const win=score>=7;
+  card.classList.add('result');
+  card.innerHTML=`<div class="qlabel">미션 결과</div>
+   <div class="big">${score}<small> / ${Q.length}</small></div>
+   <p style="margin:0;font-weight:700">${win?WIN_MSG:LOSE_MSG}</p>
+   <div class="review">${Q.map((q,k)=>`<div><span>${res[k]?'⭕':'❌'}</span><span>${esc(q.label)} · ${esc(q.opts[q.a][0])}</span></div>`).join('')}</div>
+   <button class="next" id="again" style="width:100%">다시 풀기</button>`;
+  document.getElementById('again').addEventListener('click',()=>{i=0;score=0;res=[];card.classList.remove('result');show()});
+}
+show();
+</script>
+
+
+<style>.tlnav{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;gap:8px;max-width:560px;margin:0 auto;padding:10px 16px;background:var(--bg,#f3f5fb);font:700 15px "Noto Sans KR",sans-serif}
+.tlnav a{color:var(--accent,#1f4fa8);text-decoration:none;padding:6px 4px}</style>
+<script>
+(function(){
+  var N=6;
+  var nav=document.createElement('nav');nav.className='tlnav';
+  nav.innerHTML='<a href="../index.html">← 목록</a>'+(N<100?'<a href="007.html">다음 #'+(N+1)+' →</a>':'');
+  document.body.prepend(nav);
+  try{localStorage.setItem('tl-last',N)}catch(e){}
+  if(typeof finish==='function'){
+    var f=finish;
+    finish=function(){f();try{
+      var k='tl-'+N,o=JSON.parse(localStorage.getItem(k)||'{}');
+      localStorage.setItem(k,JSON.stringify({score:score,total:Q.length,best:Math.max(o.best||0,score),t:Date.now()}));
+    }catch(e){}};
+  }
+})();
+</script>
+</body></html>

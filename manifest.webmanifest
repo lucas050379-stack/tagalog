@@ -1,0 +1,10 @@
+{
+  "name": "따갈로그 100",
+  "short_name": "따갈로그",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f5fb",
+  "theme_color": "#1f4fa8",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

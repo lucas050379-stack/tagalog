@@ -1,0 +1,306 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>따갈로그 #8 시간·요일</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: one centered workbook; tabs switch between sentence cards and the one-question-at-a-time quiz */
+:root{
+  --bg:#f3f5fb; --card:#ffffff; --fg:#1b2238; --muted:#5d6680; --line:#dfe3ef;
+  --accent:#1f4fa8; --sun:#f2b705;
+  --ok:#1d8a52; --ok-bg:#e4f5ec; --bad:#c23a32; --bad-bg:#fbe9e7;
+  --display:"Jua","Noto Sans KR",system-ui,sans-serif;
+  --body:"Noto Sans KR",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11152a; --card:#1a2038; --fg:#e8ebf5; --muted:#9aa3bd; --line:#2c3454;
+  --accent:#7ea6ff; --sun:#f5c638;
+  --ok:#5fd394; --ok-bg:#183527; --bad:#ff8a80; --bad-bg:#3a1d1d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11152a; --card:#1a2038; --fg:#e8ebf5; --muted:#9aa3bd; --line:#2c3454;
+  --accent:#7ea6ff; --sun:#f5c638;
+  --ok:#5fd394; --ok-bg:#183527; --bad:#ff8a80; --bad-bg:#3a1d1d; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:560px;margin:0 auto;padding-block:20px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-direction:column;gap:4px}
+.eyebrow{font-size:13px;letter-spacing:.06em;color:var(--muted)}
+h1{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.25;margin:0;text-wrap:balance}
+h1 .num{color:var(--accent)}
+.mission{font-size:15px;color:var(--muted)}
+.tabs{display:flex;gap:4px;background:var(--line);border-radius:12px;padding:4px}
+.tab{flex:1;font:inherit;font-weight:700;font-size:15px;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:10px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--card);color:var(--accent)}
+.tab:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.panel{display:flex;flex-direction:column;gap:16px}
+/* sentence cards */
+.sent{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.sent .no{font-family:var(--display);font-size:15px;color:var(--accent)}
+.sent h2{font-family:var(--display);font-weight:400;font-size:23px;line-height:1.3;margin:0}
+.pron{color:var(--muted);font-size:15px}
+.tw{overflow-x:auto}
+.tw table{width:100%;border-collapse:collapse;font-size:14px}
+.tw th{text-align:left;font-weight:500;font-size:12px;letter-spacing:.04em;color:var(--muted);padding:4px 8px;border-bottom:1.5px solid var(--line)}
+.tw td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tw td:first-child{font-weight:700;white-space:nowrap}
+.tr{display:flex;flex-direction:column;gap:2px;background:var(--bg);border-radius:10px;padding:10px 12px;font-size:15px}
+.tr .en{color:var(--muted)}
+.note{font-size:14px;color:var(--fg);border-left:3px solid var(--sun);padding-left:10px}
+/* quiz */
+.progress{display:flex;gap:4px}
+.progress span{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.progress span.ok{background:var(--ok)} .progress span.bad{background:var(--bad)} .progress span.now{background:var(--sun)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.qlabel{font-family:var(--display);font-size:17px;color:var(--accent)}
+.scene{margin:0;font-size:16px}
+.line{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:15px}
+.line b{font-weight:700}
+.line small{display:block;color:var(--muted);font-size:13px}
+.ask{font-weight:700;margin:0}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;
+  font:inherit;color:var(--fg);background:var(--card);border:1.5px solid var(--line);border-radius:12px;
+  padding:13px 14px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.opt .k{font-family:var(--display);font-size:17px;color:var(--muted);min-width:20px}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt.dim{opacity:.55}
+.fb{border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.fb.ok{background:var(--ok-bg)} .fb.bad{background:var(--bad-bg)}
+.fb .t{font-family:var(--display);font-size:20px}
+.fb.ok .t{color:var(--ok)} .fb.bad .t{color:var(--bad)}
+.fb p{margin:0;font-size:15px}
+.next{font:inherit;font-weight:700;border:0;border-radius:12px;padding:14px;background:var(--accent);color:var(--card);cursor:pointer}
+.next:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.result{text-align:center;align-items:center}
+.big{font-family:var(--display);font-size:56px;line-height:1;color:var(--accent)}
+.big small{font-size:24px;color:var(--muted)}
+.review{width:100%;text-align:left;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.review div{display:flex;gap:8px}
+.tip{font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:12px 14px}
+.st{font-weight:700;color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.legend{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;display:flex;flex-direction:column;gap:6px}
+.legend .lt{font-family:var(--display);font-size:16px;color:var(--accent)}
+.legend ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
+.legend .lm{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">오늘의 따갈로그 · 11월 18일</div>
+    <h1><span class="num">#8</span> 시간·요일 미션</h1>
+    <div class="mission">⏰ 연휴 끝난 아침, 마카티 콘도 로비에서 폰이 꺼졌어요! 이웃 친구 Bea와 시간·요일을 확인하고 내일 오후 약속까지 잡기!</div>
+  </header>
+  <div class="tabs" role="tablist">
+    <button class="tab" id="tabCards" role="tab" aria-selected="true" aria-controls="cards">📖 문장 카드</button>
+    <button class="tab" id="tabQuiz" role="tab" aria-selected="false" aria-controls="quiz">✏️ 학습지</button>
+  </div>
+  <section class="panel" id="cards" role="tabpanel"></section>
+  <section class="panel" id="quiz" role="tabpanel" hidden>
+    <div class="progress" id="progress"></div>
+    <div class="card" id="card"></div>
+  </section>
+  <div class="tip">💡 마닐라에선 시각을 스페인어 숫자(<b>alas-otso</b>, <b>alas-tres</b>)나 영어("8 AM")로 말해요. 약속이 조금씩 늦어지는 '필리핀 타임'도 흔하니, <b>bukas ng hapon</b>보다 <b>bukas, alas-tres ng hapon</b>처럼 시각까지 정해 두면 헛걸음이 줄어요.</div>
+</div>
+
+<script>
+/* 문장 카드(강세 표기): tl 문장(tuldik), pron 발음(*강세*), w [따갈로그, 발음, 뜻], ko, en(*강세*), ew [English, 뜻], note */
+const CARDS = [
+ {tl:"Anóng oras na?", pron:"아*농* *오*라스 나?",
+  w:[["anó + -ng","아*농*","무엇 + 연결사"],["oras","*오*라스","시간, 시각"],["na","나","벌써, 이제 (지금 상태)"]],
+  ko:"지금 몇 시야?", en:"*What* *time* is it *now*?",
+  ew:[["*What*","무엇"],["*time*","시간"],["is","~이다"],["it","그것 (비인칭 주어)"],["*now*","지금"]],
+  note:"존댓말: 모르는 사람·어른에게는 Anong oras na po? 문법상 정식 표기는 Ano ang oras?지만 일상에선 Anong oras na?가 표준이에요."},
+ {tl:"Alás-otso na ng umaga.", pron:"알*라*스 *옷*소 나 낙 우*마*가",
+  w:[["alás-","알*라*스","~시 (스페인어 a las에서)"],["otso","*옷*소","8 (스페인어 ocho에서)"],["na","나","벌써, 이미"],["ng","낙","연결 표지어 (~의)"],["umaga","우*마*가","아침, 오전"]],
+  ko:"벌써 아침 8시야.", en:"It's al*read*y *eight* in the *mor*ning.",
+  ew:[["It's (It is)","그것은 ~이다"],["al·*read*·y","벌써"],["*eight*","8"],["in","~에"],["the","그 (관사)"],["*mor*·ning","아침"]],
+  note:"시각은 보통 스페인어식 숫자로 말하고, 따갈로그 고유 숫자(walo = 8)는 거의 안 써요. 젊은 층·회사에선 \"8 AM na.\"처럼 영어로도 많이 말해요."},
+ {tl:"Anó ang araw ngayón?", pron:"아*노* 앙 *아*라우 응아*요*?",
+  w:[["anó","아*노*","무엇"],["ang","앙","주제 표지어"],["araw","*아*라우","날, 요일 (해·낮이라는 뜻도)"],["ngayón","응아*요*","오늘, 지금"]],
+  ko:"오늘 무슨 요일이야?", en:"*What* *day* is it to*day*?",
+  ew:[["*What*","무엇"],["*day*","날, 요일"],["is","~이다"],["it","그것 (비인칭 주어)"],["to·*day*","오늘"]],
+  note:"구어에선 Anong araw ngayon?으로 줄여 말해요. 날짜(며칠)를 물을 땐 Anong petsa ngayon?"},
+ {tl:"Lunes ngayón.", pron:"*루*네스 응아*요*",
+  w:[["Lunes","*루*네스","월요일"],["ngayón","응아*요*","오늘"]],
+  ko:"오늘은 월요일이야.", en:"To*day* is *Mon*day.",
+  ew:[["To·*day*","오늘"],["is","~이다"],["*Mon*·day","월요일"]],
+  note:"요일도 스페인어에서 왔어요: Lunes 월, Martes 화, Miyerkoles 수, Huwebes 목, Biyernes 금, Sabado 토, Linggo 일."},
+ {tl:"Magkita tayo bukas ng hapon.", pron:"막*키*타 *타*요 *부*카스 낙 *하*폰",
+  w:[["magkita","막*키*타","서로 만나다 ← kita (mag- 동사, 원형)"],["tayo","*타*요","우리 (듣는 사람 포함)"],["bukas","*부*카스","내일"],["ng","낙","연결 표지어 (~의)"],["hapon","*하*폰","오후"]],
+  ko:"내일 오후에 만나자.", en:"Let's *meet* to*mor*row after*noon*.",
+  ew:[["Let's","~하자"],["*meet*","만나다"],["to·*mor*·row","내일"],["af·ter·*noon*","오후"]],
+  note:"강세로 뜻이 달라져요: bukas(내일, 앞 강세) ↔ bukás(열려 있는, 뒤 강세 — Bukás ang tindahan. = 가게 문 열었어요). hapon은 대략 정오~해 질 녘, 밤은 gabi."}
+];
+/* 강세 표기 전 원본 (화면에는 쓰지 않음) */
+const CARDS_PLAIN = [
+ {tl:"Anong oras na?", pron:"아농 오라스 나?",
+  w:[["ano + -ng","아농","무엇 + 연결사"],["oras","오라스","시간, 시각"],["na","나","벌써, 이제 (지금 상태)"]],
+  ko:"지금 몇 시야?", en:"What time is it now?",
+  ew:[["What","무엇"],["time","시간"],["is","~이다"],["it","그것 (비인칭 주어)"],["now","지금"]],
+  note:"존댓말: 모르는 사람·어른에게는 Anong oras na po? 문법상 정식 표기는 Ano ang oras?지만 일상에선 Anong oras na?가 표준이에요."},
+ {tl:"Alas-otso na ng umaga.", pron:"알라스 옷소 나 낭 우마가",
+  w:[["alas-","알라스","~시 (스페인어 a las에서)"],["otso","옷소","8 (스페인어 ocho에서)"],["na","나","벌써, 이미"],["ng","낭","연결 표지어 (~의)"],["umaga","우마가","아침, 오전"]],
+  ko:"벌써 아침 8시야.", en:"It's already eight in the morning.",
+  ew:[["It's (It is)","그것은 ~이다"],["already","벌써"],["eight","8"],["in","~에"],["the","그 (관사)"],["morning","아침"]],
+  note:"시각은 보통 스페인어식 숫자로 말하고, 따갈로그 고유 숫자(walo = 8)는 거의 안 써요. 젊은 층·회사에선 \"8 AM na.\"처럼 영어로도 많이 말해요."},
+ {tl:"Ano ang araw ngayon?", pron:"아노 앙 아라우 응아욘?",
+  w:[["ano","아노","무엇"],["ang","앙","주제 표지어"],["araw","아라우","날, 요일 (해·낮이라는 뜻도)"],["ngayon","응아욘","오늘, 지금"]],
+  ko:"오늘 무슨 요일이야?", en:"What day is it today?",
+  ew:[["What","무엇"],["day","날, 요일"],["is","~이다"],["it","그것 (비인칭 주어)"],["today","오늘"]],
+  note:"구어에선 Anong araw ngayon?으로 줄여 말해요. 날짜(며칠)를 물을 땐 Anong petsa ngayon?"},
+ {tl:"Lunes ngayon.", pron:"루네스 응아욘",
+  w:[["Lunes","루네스","월요일"],["ngayon","응아욘","오늘"]],
+  ko:"오늘은 월요일이야.", en:"Today is Monday.",
+  ew:[["Today","오늘"],["is","~이다"],["Monday","월요일"]],
+  note:"요일도 스페인어에서 왔어요: Lunes 월, Martes 화, Miyerkoles 수, Huwebes 목, Biyernes 금, Sabado 토, Linggo 일."},
+ {tl:"Magkita tayo bukas ng hapon.", pron:"막키타 타요 부카스 낭 하폰",
+  w:[["magkita","막키타","서로 만나다 ← kita (mag- 동사, 원형)"],["tayo","타요","우리 (듣는 사람 포함)"],["bukas","부카스","내일"],["ng","낭","연결 표지어 (~의)"],["hapon","하폰","오후"]],
+  ko:"내일 오후에 만나자.", en:"Let's meet tomorrow afternoon.",
+  ew:[["Let's","~하자"],["meet","만나다"],["tomorrow","내일"],["afternoon","오후"]],
+  note:"bukas는 '열려 있는'이라는 뜻도 있어요 (Bukas ang tindahan. = 가게 문 열었어요). hapon은 대략 정오~해 질 녘, 밤은 gabi."}
+];
+
+const Q = [
+ {label:"장면 1", scene:"연휴 끝난 아침, 콘도 엘리베이터 앞. 폰 배터리가 나가서 시간을 모르겠어요. 옆에 이웃 친구 Bea가 있어요.", ask:"Bea에게 지금 몇 시냐고 물어볼까요?",
+  opts:[["Ano ang araw ngayon?","\"오늘 무슨 요일이야?\"예요. 지금 궁금한 건 요일이 아니라 시간이에요."],
+        ["Ilang taon ka na?","\"너 몇 살이야?\"(#2)예요. 갑자기 나이를 묻게 돼요."],
+        ["Anong oras na?","정답! \"지금 몇 시야?\" ano + -ng(연결사) + oras(시간) + na(이제). 어른에겐 Anong oras na po?"]], a:2},
+ {label:"장면 2", scene:"Bea도 폰이 꺼져 있대요. 로비 벽시계를 보니 8:00 AM!",
+  line:["Hindi ko alam. Ano ang nakikita mo?","나도 몰라. 뭐라고 나와 있어?"], ask:"시계에 나온 시간을 알려 줘요.",
+  opts:[["Alas-otso na ng umaga.","정답! \"벌써 아침 8시야.\" alas- + 스페인어 숫자 otso(8), ng umaga = 아침의."],
+        ["Alas-otso na ng gabi.","\"벌써 밤 8시야\"예요. gabi는 밤, 지금은 아침이에요."],
+        ["Alas-dos na ng hapon.","\"벌써 오후 2시야\"예요. dos는 2, hapon은 오후라서 시계와 안 맞아요."]], a:0},
+ {label:"장면 3", scene:"Bea가 고개를 갸웃해요. 연휴가 길어서 나도 요일이 헷갈려요.",
+  line:["Teka, may pasok ba ngayon?","잠깐, 오늘 출근하는 날이야?"], ask:"오늘이 무슨 요일인지 물어봐요.",
+  opts:[["Anong oras na?","\"지금 몇 시야?\"예요. 시간은 방금 확인했어요. 이번엔 요일을 물어야 해요."],
+        ["Ano ang araw ngayon?","정답! \"오늘 무슨 요일이야?\" araw = 날/요일, ngayon = 오늘. 구어에선 Anong araw ngayon?"],
+        ["Saan po ang sakayan papuntang Makati?","\"마카티 가는 타는 곳이 어디예요?\"(#6)예요. 요일과는 상관없는 질문이에요."]], a:1},
+ {label:"장면 4", scene:"로비 게시판 달력을 보니 오늘 칸에 '월요일'이 표시돼 있어요.", ask:"Bea에게 알려 줘요.",
+  opts:[["Linggo ngayon.","\"오늘은 일요일이야\"예요. Linggo는 일요일, 그럼 출근 안 해도 되죠. 달력은 월요일이에요."],
+        ["Lunes bukas.","\"내일이 월요일이야\"예요. bukas는 내일. 월요일은 바로 오늘이에요."],
+        ["Lunes ngayon.","정답! \"오늘은 월요일이야.\" Lunes(월요일) + ngayon(오늘). 따갈로그는 술어(Lunes)가 앞에 와요."]], a:2},
+ {label:"장면 5", scene:"Bea가 깜짝 놀라 가방을 챙겨요. 더 얘기하고 싶었는데!",
+  line:["Naku, late na ako! Mag-usap tayo ulit, ha?","아이고, 나 늦었다! 나중에 또 얘기하자, 응?"], ask:"내일 오후에 만나자고 약속을 잡아요.",
+  opts:[["Magkita tayo kahapon ng hapon.","kahapon은 '어제'예요. 이미 지나간 날에는 만날 수 없어요."],
+        ["Magkita tayo bukas ng hapon.","정답! \"내일 오후에 만나자.\" magkita = 서로 만나다(mag- 동사), tayo = 너와 나, bukas = 내일."],
+        ["Tara, kumain tayo!","\"자, 우리 먹자!\"(#4)예요. 늦은 Bea에게 지금 밥 먹자고 하면 곤란해요."]], a:1},
+ {label:"단어 체크 6", scene:"", ask:"'Alas-otso'의 otso는 어디서 온 숫자일까요?",
+  opts:[["스페인어 숫자 (ocho)","정답! 시각은 스페인어식 숫자로 말해요. alas-otso(8시), alas-dos(2시), alas-tres(3시)."],
+        ["따갈로그 고유 숫자","따갈로그 고유어로 8은 walo예요. 시각에는 거의 안 쓰고 가격·개수에 써요."],
+        ["영어 숫자 (eight)","영어 eight와 발음이 달라요. 영어로 말할 땐 \"8 AM\"처럼 따로 써요."]], a:0},
+ {label:"단어 체크 7", scene:"", ask:"'bukas ng hapon'에서 ng(낭)의 역할은?",
+  opts:[["복수 표시","복수 표시는 mga(망아)예요."],
+        ["과거 시제 표시","ng는 시제와 상관없어요. 시제는 동사 모양으로 나타내요."],
+        ["앞뒤 말을 묶는 연결 표지어 (~의)","정답! bukas ng hapon = 내일의 오후 → 내일 오후. alas-otso ng umaga도 같은 구조예요."]], a:2},
+ {label:"🔁 복습 8 (#7)", scene:"", ask:"'Nasa mesa ang susi.'는 무슨 뜻일까요?",
+  opts:[["열쇠를 테이블에 놓았어요","'놓다'라는 동작은 ilagay를 써요. 이 문장엔 동사가 없어요."],
+        ["열쇠는 테이블 위에 있어요","정답! nasa = ~에 있다, ang susi = 그 열쇠(주제). 위치를 말할 땐 nasa!"],
+        ["테이블 위에 열쇠가 없어요","'없다'는 wala예요. Wala sa mesa ang susi.라고 해야 해요."]], a:1}
+];
+const WIN_MSG="🎉 미션 성공! 지각 위기도 넘기고 Bea와 내일 오후 약속 완료 ☕";
+const LOSE_MSG="조금만 더! 한 번 더 풀면 다음엔 시간·요일 확인부터 약속까지 척척 ⏰";
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function mk(s){return esc(s).replace(/\*([^*]+)\*/g,'<b class="st">$1</b>')}
+const LEGEND=`<div class="legend"><div class="lt">🔤 강세 읽는 법</div><ul>
+ <li>부호 없음 → 끝에서 두 번째 음절을 강하게 (kaibigan, tayo)</li>
+ <li><b>á</b> → 그 음절을 강하게 (kamí, siyá)</li>
+ <li><b>à</b> → 끝에서 두 번째를 강하게 + 끝을 목에서 짧게 끊기 (batà 아이)</li>
+ <li><b>â</b> → 마지막 음절을 강하게 + 끝을 끊기 (pô, basâ 젖은)</li>
+ <li>발음·영어의 <b class="st">밑줄 글자</b> = 강하게 읽는 음절 · <b>ㅅ</b> = 끊는 소리 (문장 중간에선 거의 안 들려요)</li>
+</ul><div class="lm">학습지는 실제 생활 글처럼 부호 없이 나와요.</div></div>`;
+
+/* tabs */
+const tabCards=document.getElementById('tabCards'), tabQuiz=document.getElementById('tabQuiz');
+const pCards=document.getElementById('cards'), pQuiz=document.getElementById('quiz');
+function setTab(name){
+  const quiz=name==='quiz';
+  tabCards.setAttribute('aria-selected',String(!quiz)); tabQuiz.setAttribute('aria-selected',String(quiz));
+  pCards.hidden=quiz; pQuiz.hidden=!quiz;
+}
+tabCards.addEventListener('click',()=>{location.hash='cards'});
+tabQuiz.addEventListener('click',()=>{location.hash='quiz'});
+window.addEventListener('hashchange',()=>setTab(location.hash==='#quiz'?'quiz':'cards'));
+setTab(location.hash==='#quiz'?'quiz':'cards');
+
+/* sentence cards */
+pCards.innerHTML=LEGEND+CARDS.map((c,n)=>`<article class="sent">
+  <div class="no">문장 ${n+1}</div>
+  <h2>${mk(c.tl)}</h2>
+  <div class="pron">🔊 ${mk(c.pron)}</div>
+  <div class="tw"><table><thead><tr><th>따갈로그</th><th>발음</th><th>뜻</th></tr></thead>
+   <tbody>${c.w.map(r=>`<tr><td>${mk(r[0])}</td><td>${mk(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>
+  <div class="tr"><span>💬 ${esc(c.ko)}</span><span class="en">🇺🇸 ${mk(c.en)}</span></div>
+  <div class="tw"><table><thead><tr><th>English</th><th>뜻</th></tr></thead>
+   <tbody>${c.ew.map(r=>`<tr><td>${mk(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>
+  ${c.note?`<div class="note">${esc(c.note)}</div>`:''}
+</article>`).join('')+`<button class="next" id="toQuiz">✏️ 학습지 풀러 가기</button>`;
+document.getElementById('toQuiz').addEventListener('click',()=>{location.hash='quiz';window.scrollTo({top:0,behavior:'smooth'})});
+
+/* quiz */
+let i=0, score=0, res=[];
+const card=document.getElementById('card'), prog=document.getElementById('progress');
+function drawProgress(){prog.innerHTML=Q.map((_,k)=>`<span class="${res[k]===true?'ok':res[k]===false?'bad':k===i?'now':''}"></span>`).join('')}
+function show(){
+  drawProgress();
+  if(i>=Q.length) return finish();
+  const q=Q[i];
+  card.innerHTML=`<div class="qlabel">${esc(q.label)} <span style="color:var(--muted);font-size:14px">/ ${Q.length}</span></div>
+   ${q.scene?`<p class="scene">${esc(q.scene)}</p>`:''}
+   ${q.line?`<div class="line">🗣️ <b>${esc(q.line[0])}</b><small>${esc(q.line[1])}</small></div>`:''}
+   <p class="ask">${esc(q.ask)}</p>
+   <div class="opts">${q.opts.map((o,k)=>`<button class="opt" id="opt${k}" data-k="${k}"><span class="k">${'ABC'[k]}</span><span>${esc(o[0])}</span></button>`).join('')}</div>
+   <div id="fb"></div>`;
+  card.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.k)));
+}
+function pick(k){
+  const q=Q[i], ok=k===q.a;
+  res[i]=ok; if(ok) score++;
+  card.querySelectorAll('.opt').forEach((b,n)=>{b.disabled=true;
+    if(n===q.a) b.classList.add('ok'); else if(n===k) b.classList.add('bad'); else b.classList.add('dim');});
+  const fb=document.getElementById('fb');
+  fb.innerHTML=ok
+    ? `<div class="fb ok"><div class="t">⭕ 정답이에요!</div><p>${esc(q.opts[k][1].replace(/^정답! /,''))}</p></div>`
+    : `<div class="fb bad"><div class="t">❌ 아쉬워요</div><p><b>${esc(q.opts[k][0])}</b> → ${esc(q.opts[k][1])}</p><p>정답은 <b>${'ABC'[q.a]}) ${esc(q.opts[q.a][0])}</b> · ${esc(q.opts[q.a][1].replace(/^정답! /,''))}</p></div>`;
+  fb.insertAdjacentHTML('beforeend',`<button class="next" id="nextBtn" style="width:100%;margin-top:12px">${i===Q.length-1?'결과 보기':'다음 문제 →'}</button>`);
+  drawProgress();
+  const nb=document.getElementById('nextBtn'); nb.addEventListener('click',()=>{i++;show();window.scrollTo({top:0,behavior:'smooth'})}); nb.focus({preventScroll:true});
+}
+function finish(){
+  const win=score>=7;
+  card.classList.add('result');
+  card.innerHTML=`<div class="qlabel">미션 결과</div>
+   <div class="big">${score}<small> / ${Q.length}</small></div>
+   <p style="margin:0;font-weight:700">${win?WIN_MSG:LOSE_MSG}</p>
+   <div class="review">${Q.map((q,k)=>`<div><span>${res[k]?'⭕':'❌'}</span><span>${esc(q.label)} · ${esc(q.opts[q.a][0])}</span></div>`).join('')}</div>
+   <button class="next" id="again" style="width:100%">다시 풀기</button>`;
+  document.getElementById('again').addEventListener('click',()=>{i=0;score=0;res=[];card.classList.remove('result');show()});
+}
+show();
+</script>
+
+
+<style>.tlnav{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;gap:8px;max-width:560px;margin:0 auto;padding:10px 16px;background:var(--bg,#f3f5fb);font:700 15px "Noto Sans KR",sans-serif}
+.tlnav a{color:var(--accent,#1f4fa8);text-decoration:none;padding:6px 4px}</style>
+<script>
+(function(){
+  var N=8;
+  var nav=document.createElement('nav');nav.className='tlnav';
+  nav.innerHTML='<a href="../index.html">← 목록</a>'+(N<100?'<a href="009.html">다음 #'+(N+1)+' →</a>':'');
+  document.body.prepend(nav);
+  try{localStorage.setItem('tl-last',N)}catch(e){}
+  if(typeof finish==='function'){
+    var f=finish;
+    finish=function(){f();try{
+      var k='tl-'+N,o=JSON.parse(localStorage.getItem(k)||'{}');
+      localStorage.setItem(k,JSON.stringify({score:score,total:Q.length,best:Math.max(o.best||0,score),t:Date.now()}));
+    }catch(e){}};
+  }
+})();
+</script>
+</body></html>

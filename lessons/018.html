@@ -1,0 +1,308 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>따갈로그 #18 Taglish·구어</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: one centered workbook; tabs switch between sentence cards and the one-question-at-a-time quiz */
+:root{
+  --bg:#f3f5fb; --card:#ffffff; --fg:#1b2238; --muted:#5d6680; --line:#dfe3ef;
+  --accent:#1f4fa8; --sun:#f2b705;
+  --ok:#1d8a52; --ok-bg:#e4f5ec; --bad:#c23a32; --bad-bg:#fbe9e7;
+  --display:"Jua","Noto Sans KR",system-ui,sans-serif;
+  --body:"Noto Sans KR",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11152a; --card:#1a2038; --fg:#e8ebf5; --muted:#9aa3bd; --line:#2c3454;
+  --accent:#7ea6ff; --sun:#f5c638;
+  --ok:#5fd394; --ok-bg:#183527; --bad:#ff8a80; --bad-bg:#3a1d1d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11152a; --card:#1a2038; --fg:#e8ebf5; --muted:#9aa3bd; --line:#2c3454;
+  --accent:#7ea6ff; --sun:#f5c638;
+  --ok:#5fd394; --ok-bg:#183527; --bad:#ff8a80; --bad-bg:#3a1d1d; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:560px;margin:0 auto;padding-block:20px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-direction:column;gap:4px}
+.eyebrow{font-size:13px;letter-spacing:.06em;color:var(--muted)}
+h1{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.25;margin:0;text-wrap:balance}
+h1 .num{color:var(--accent)}
+.mission{font-size:15px;color:var(--muted)}
+.tabs{display:flex;gap:4px;background:var(--line);border-radius:12px;padding:4px}
+.tab{flex:1;font:inherit;font-weight:700;font-size:15px;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:10px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--card);color:var(--accent)}
+.tab:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.panel{display:flex;flex-direction:column;gap:16px}
+/* sentence cards */
+.sent{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.sent .no{font-family:var(--display);font-size:15px;color:var(--accent)}
+.sent h2{font-family:var(--display);font-weight:400;font-size:23px;line-height:1.3;margin:0}
+.pron{color:var(--muted);font-size:15px}
+.tw{overflow-x:auto}
+.tw table{width:100%;border-collapse:collapse;font-size:14px}
+.tw th{text-align:left;font-weight:500;font-size:12px;letter-spacing:.04em;color:var(--muted);padding:4px 8px;border-bottom:1.5px solid var(--line)}
+.tw td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tw td:first-child{font-weight:700;white-space:nowrap}
+.tr{display:flex;flex-direction:column;gap:2px;background:var(--bg);border-radius:10px;padding:10px 12px;font-size:15px}
+.tr .en{color:var(--muted)}
+.note{font-size:14px;color:var(--fg);border-left:3px solid var(--sun);padding-left:10px}
+/* quiz */
+.progress{display:flex;gap:4px}
+.progress span{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.progress span.ok{background:var(--ok)} .progress span.bad{background:var(--bad)} .progress span.now{background:var(--sun)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.qlabel{font-family:var(--display);font-size:17px;color:var(--accent)}
+.scene{margin:0;font-size:16px}
+.line{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:15px}
+.line b{font-weight:700}
+.line small{display:block;color:var(--muted);font-size:13px}
+.ask{font-weight:700;margin:0}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;
+  font:inherit;color:var(--fg);background:var(--card);border:1.5px solid var(--line);border-radius:12px;
+  padding:13px 14px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.opt .k{font-family:var(--display);font-size:17px;color:var(--muted);min-width:20px}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt.dim{opacity:.55}
+.fb{border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.fb.ok{background:var(--ok-bg)} .fb.bad{background:var(--bad-bg)}
+.fb .t{font-family:var(--display);font-size:20px}
+.fb.ok .t{color:var(--ok)} .fb.bad .t{color:var(--bad)}
+.fb p{margin:0;font-size:15px}
+.next{font:inherit;font-weight:700;border:0;border-radius:12px;padding:14px;background:var(--accent);color:var(--card);cursor:pointer}
+.next:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.result{text-align:center;align-items:center}
+.big{font-family:var(--display);font-size:56px;line-height:1;color:var(--accent)}
+.big small{font-size:24px;color:var(--muted)}
+.review{width:100%;text-align:left;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.review div{display:flex;gap:8px}
+.tip{font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:12px 14px}
+.st{font-weight:700;color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.legend{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;display:flex;flex-direction:column;gap:6px}
+.legend .lt{font-family:var(--display);font-size:16px;color:var(--accent)}
+.legend ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
+.legend .lm{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">오늘의 따갈로그 · 12월 2일</div>
+    <h1><span class="num">#18</span> Taglish·구어 미션</h1>
+    <div class="mission">🚗 금요일 밤 BGC 친구 모임! EDSA 정체를 뚫고 도착해서, 필리핀 친구들처럼 Taglish로 자연스럽게 수다 떨기!</div>
+  </header>
+  <div class="tabs" role="tablist">
+    <button class="tab" id="tabCards" role="tab" aria-selected="true" aria-controls="cards">📖 문장 카드</button>
+    <button class="tab" id="tabQuiz" role="tab" aria-selected="false" aria-controls="quiz">✏️ 학습지</button>
+  </div>
+  <section class="panel" id="cards" role="tabpanel"></section>
+  <section class="panel" id="quiz" role="tabpanel" hidden>
+    <div class="progress" id="progress"></div>
+    <div class="card" id="card"></div>
+  </section>
+  <div class="tip">💡 필리핀에서는 화장실을 흔히 <b>CR</b>(comfort room)이라고 해요. 몰이나 식당에서 "Saan po ang CR?"이라고 물으면 바로 통해요. 단, 다른 영어권 나라에서는 CR이 잘 안 통해요!</div>
+</div>
+
+<script>
+{
+/* 문장 카드(강세 표기): tl 문장(tuldik), pron 발음(*강세*), w [따갈로그, 발음, 뜻], ko, en(*강세*), ew [English, 뜻], note */
+const CARDS = [
+ {tl:"G akó!", pron:"*지* 아*코*!",
+  w:[["G","*지*","콜! 할래! (영어 game의 줄임, 슬랭)"],["akó","아*코*","나"]],
+  ko:"나 콜! (나도 낄래!)", en:"I'm *in*!",
+  ew:[["I'm (I am)","나는 ~이다"],["*in*","참여하는, 끼는"]],
+  note:"젊은 층 인터넷·구어 슬랭(2010년대 후반~). 친구끼리만 쓰고, 윗사람에게는 Sige po, sasama po ako.(네, 저도 갈게요)"},
+ {tl:"Grabe, ang traffic sa EDSA!", pron:"*그라*베, 앙 *트래*픽 사 *에드*사!",
+  w:[["grabe","*그라*베","대박, 심하다 (감탄사, 스페인어 grave에서)"],["ang","앙","감탄 표지 (ang + 형용사/명사 = 정말 ~하다!)"],["traffic","*트래*픽","교통 체증 (영어 차용)"],["sa","사","장소 표지어 (~에서)"],["EDSA","*에드*사","마닐라의 대표 간선도로"]],
+  ko:"와, EDSA 진짜 엄청 막힌다!", en:"*Wow*, the *traf*fic on *ED*SA is *ter*rible!",
+  ew:[["*Wow*","와"],["the","그"],["*traf*·fic","교통 체증"],["on","~에서 (도로 위)"],["*ED*·SA","에드사"],["is","~이다"],["*ter*·ri·ble","끔찍한"]],
+  note:"grabe는 세대 구분 없이 매우 흔한 구어. 좋을 때(Grabe, ang ganda!)와 나쁨 때 모두 써요."},
+ {tl:"Mag-CR lang akó.", pron:"막 씨*아르* 랑 아*코*",
+  w:[["mag-","막","동사를 만드는 접두사 (원형/명령·의지)"],["CR","씨*아르*","화장실 (comfort room, 필리핀식 영어)"],["lang","랑","그냥, 잠깐만"],["akó","아*코*","나"]],
+  ko:"나 화장실 좀 다녀올게.", en:"I'm just *go*ing to the *rest*room.",
+  ew:[["I'm (I am)","나는 ~이다"],["just","그냥, 잠깐"],["*go*·ing","가는 중인"],["to","~로"],["the","그"],["*rest*·room","화장실"]],
+  note:"영어 명사에 mag-를 붙여 동사로 쓰는 전형적인 Taglish. 윗사람 앞에서는 Mag-CR lang po ako."},
+ {tl:"Na-late akó kasí ang traffic.", pron:"나*레이트* 아*코* 카*시* 앙 *트래*픽",
+  w:[["na-","나","완료 접두사 (~해 버렸다, ma- 동사의 과거)"],["late","*레이트*","늦은 (영어 차용)"],["akó","아*코*","나"],["kasí","카*시*","왜냐하면 (구어)"],["ang","앙","감탄 표지 (너무 ~해서)"],["traffic","*트래*픽","교통 체증"]],
+  ko:"차가 너무 막혀서 늦었어.", en:"I got here *late* be*cause* of the *traf*fic.",
+  ew:[["I","나"],["got","~하게 되었다 (get의 과거)"],["here","여기에"],["*late*","늦게"],["be·*cause* of","~ 때문에"],["the","그"],["*traf*·fic","교통 체증"]],
+  note:"na- + 영어 단어 = 완료형(Taglish). 친구 사이 표현이고, 윗사람에게는 Na-late po ako kasi ang traffic."},
+ {tl:"Sana all!", pron:"*사*나 *올*!",
+  w:[["sana","*사*나","~하면 좋겠다 (바람 표시)"],["all","*올*","모두 (영어)"]],
+  ko:"좋겠다~ 부럽다!", en:"*Must* be *nice*!",
+  ew:[["*Must*","틀림없이 ~일 것이다"],["be","~이다"],["*nice*","좋은"]],
+  note:"2019년쑤 유행한 인터넷 슬랭. '모두가 그랬으면 좋겠다'는 뜻으로 장난스럽게 부러움을 표현해요. 윗사람·공식 자리에서는 피하세요."}
+];
+/* 강세 표기 전 원본 (화면에는 쓰지 않음) */
+const CARDS_PLAIN = [
+ {tl:"G ako!", pron:"지 아코!",
+  w:[["G","지","콜! 할래! (영어 game의 줄임, 슬랭)"],["ako","아코","나"]],
+  ko:"나 콜! (나도 낄래!)", en:"I'm in!",
+  ew:[["I'm (I am)","나는 ~이다"],["in","참여하는, 끼는"]],
+  note:"젊은 층 인터넷·구어 슬랭(2010년대 후반~). 친구끼리만 쓰고, 윗사람에게는 Sige po, sasama po ako.(네, 저도 갈게요)"},
+ {tl:"Grabe, ang traffic sa EDSA!", pron:"그라베, 앙 트래픽 사 에드사!",
+  w:[["grabe","그라베","대박, 심하다 (감탄사, 스페인어 grave에서)"],["ang","앙","감탄 표지 (ang + 형용사/명사 = 정말 ~하다!)"],["traffic","트래픽","교통 체증 (영어 차용)"],["sa","사","장소 표지어 (~에서)"],["EDSA","에드사","마닐라의 대표 간선도로"]],
+  ko:"와, EDSA 진짜 엄청 막힌다!", en:"Wow, the traffic on EDSA is terrible!",
+  ew:[["Wow","와"],["the","그"],["traffic","교통 체증"],["on","~에서 (도로 위)"],["EDSA","에드사"],["is","~이다"],["terrible","끔찍한"]],
+  note:"grabe는 세대 구분 없이 매우 흔한 구어. 좋을 때(Grabe, ang ganda!)와 나쁠 때 모두 써요."},
+ {tl:"Mag-CR lang ako.", pron:"막 씨아르 랑 아코",
+  w:[["mag-","막","동사를 만드는 접두사 (원형/명령·의지)"],["CR","씨아르","화장실 (comfort room, 필리핀식 영어)"],["lang","랑","그냥, 잠깐만"],["ako","아코","나"]],
+  ko:"나 화장실 좀 다녀올게.", en:"I'm just going to the restroom.",
+  ew:[["I'm (I am)","나는 ~이다"],["just","그냥, 잠깐"],["going","가는 중인"],["to","~로"],["the","그"],["restroom","화장실"]],
+  note:"영어 명사에 mag-를 붙여 동사로 쓰는 전형적인 Taglish. 윗사람 앞에서는 Mag-CR lang po ako."},
+ {tl:"Na-late ako kasi ang traffic.", pron:"나 레이트 아코 카시 앙 트래픽",
+  w:[["na-","나","완료 접두사 (~해 버렸다, ma- 동사의 과거)"],["late","레이트","늦은 (영어 차용)"],["ako","아코","나"],["kasi","카시","왜냐하면 (구어)"],["ang","앙","감탄 표지 (너무 ~해서)"],["traffic","트래픽","교통 체증"]],
+  ko:"차가 너무 막혀서 늦었어.", en:"I got here late because of the traffic.",
+  ew:[["I","나"],["got","~하게 되었다 (get의 과거)"],["here","여기에"],["late","늦게"],["because of","~ 때문에"],["the","그"],["traffic","교통 체증"]],
+  note:"na- + 영어 단어 = 완료형(Taglish). 친구 사이 표현이고, 윗사람에게는 Na-late po ako kasi ang traffic."},
+ {tl:"Sana all!", pron:"사나 올!",
+  w:[["sana","사나","~하면 좋겠다 (바람 표시)"],["all","올","모두 (영어)"]],
+  ko:"좋겠다~ 부럽다!", en:"Must be nice!",
+  ew:[["Must","틀림없이 ~일 것이다"],["be","~이다"],["nice","좋은"]],
+  note:"2019년쯤 유행한 인터넷 슬랭. '모두가 그랬으면 좋겠다'는 뜻으로 장난스럽게 부러움을 표현해요. 윗사람·공식 자리에서는 피하세요."}
+];
+
+const Q = [
+ {label:"장면 1", scene:"금요일 오후, 친구 Paolo가 단톡방에 메시지를 올렸어요.",
+  line:["Inuman tayo mamaya sa BGC, sama ka?","이따 BGC에서 한잔하자, 너도 올래?"], ask:"신나게 '콜!'이라고 답해요.",
+  opts:[["G ako!","정답! \"나 콜!\" G = game의 줄임말 슬랭. 친구 사이에 '나도 낄게'라는 뜻."],
+        ["Uuwi na ako.","\"나 이제 집에 갈게\"(#14)예요. 초대에 응하는 말이 아니에요."],
+        ["Pakiulit po.","\"다시 말씀해 주세요\"(#17)예요. 메시지를 다 이해했는데 되물을 필요는 없어요."]], a:0},
+ {label:"장면 2", scene:"그랩을 타고 출발했는데 EDSA에서 20분째 꼼짝도 안 해요. Paolo에게 음성 메시지를 보내요.", ask:"막힌 상황을 한탄해 볼까요?",
+  opts:[["Ang init ngayon!","\"오늘 너무 덥다!\"(#13)예요. 날씨 이야기지 길 막힘이 아니에요."],
+        ["Ang mahal naman!","\"너무 비싸다!\"(#3)예요. 시장에서 흥정할 때 쓰는 말이에요."],
+        ["Grabe, ang traffic sa EDSA!","정답! \"와, EDSA 진짜 막힌다!\" grabe = 대박/심하다, ang + 명사 = 정말 ~하다!"]], a:2},
+ {label:"장면 3", scene:"한 시간 늦게 겨우 도착! Paolo가 웃으며 물어요.",
+  line:["Bakit ngayon ka lang?","왜 이제야 와?"], ask:"늦은 이유를 말해요.",
+  opts:[["Male-late po ako nang kaunti.","\"조금 늦을 것 같아요\"(#16)예요. 미래형이라 이미 도착한 지금은 안 맞고, 친구에게 po도 어색해요."],
+        ["Na-late ako kasi ang traffic.","정답! \"차가 막혀서 늦었어.\" na- = 완료, kasi = 왜냐하면."],
+        ["Mag-CR lang ako.","\"화장실 좀 다녀올게\"예요. 늦은 이유를 묻는 질문에 대한 답이 아니에요."]], a:1},
+ {label:"장면 4", scene:"주문을 마치고, 잠깐 자리를 비우려고 해요. 친구들에게 한마디!", ask:"화장실 다녀온다고 말해요.",
+  opts:[["Kumain ka na ba?","\"밥 먹었어?\"(#10)예요. 자리를 비운다는 말이 아니에요."],
+        ["Mag-aaral ako bukas.","\"나 내일 공부할 거야\"(#11)예요. 지금 상황과 상관없어요."],
+        ["Mag-CR lang ako.","정답! \"화장실 좀 다녀올게.\" mag- + CR(comfort room) = 화장실 가다, lang = 잠깐만."]], a:2},
+ {label:"장면 5", scene:"돌아오니 Paolo가 자랑을 해요.",
+  line:["Na-promote ako, tapos may bago akong kotse!","나 승진했고, 새 차도 생겼어!"], ask:"장난스럽게 부러워해요.",
+  opts:[["Sana all!","정답! \"좋겠다~ 부럽다!\" sana = ~면 좋겠다 + all = 모두. 친구끼리 쓰는 슬랭."],
+        ["Huwag kang mag-alala.","\"걱정하지 마\"(#15)예요. 좋은 소식에는 안 어울려요."],
+        ["Pasensya na po.","\"죄송해요\"(#17)예요. 사과할 상황이 아니에요."]], a:0},
+ {label:"단어 체크 6", scene:"", ask:"'G ako!'의 G는 무엇의 줄임말일까요?",
+  opts:[["go home (집에 가다)","집에 간다는 뜻이 아니라 오히려 '할래!'라는 적극적인 대답이에요."],
+        ["game (콜! 할래!)","정답! 영어 game에서 온 슬랭으로 '나 준비됐어, 낄게'라는 뜻이에요."],
+        ["gutom (배고프다)","gutom은 '배고프다'(#15 Gutom na ako)예요. G와는 상관없어요."]], a:1},
+ {label:"단어 체크 7", scene:"", ask:"'Na-late ako'에서 na-의 역할은?",
+  opts:[["완료 (이미 일어난 일)","정답! na- + 영어 단어 = '~해 버렸다'. Na-late = 늦어 버렸다."],
+        ["미래 (앞으로 할 일)","미래는 Male-late(늦을 거야)처럼 ma- + 첫음절 반복이에요."],
+        ["명령 (~해라)","명령형이 아니에요. na-는 이미 끝난 일을 나타내요."]], a:0},
+ {label:"🔁 복습 8 (#17)", scene:"", ask:"'Pakihintay po sandali.'는 무슨 뜻일까요?",
+  opts:[["다시 말씀해 주세요","그건 Pakiulit po.예요."],
+        ["들어가도 될까요?","그건 Puwede po bang pumasok?예요."],
+        ["잠깐만 기다려 주세요","정답! paki-(~해 주세요) + hintay(기다리다) + sandali(잠깐)."]], a:2}
+];
+const WIN_MSG="🎉 미션 성공! EDSA 정체도 이기고 Taglish 수다까지 완벽 — 오늘 밤의 인싸 🍻";
+const LOSE_MSG="조금만 더! 한 번 더 풀면 다음 모임에선 \"Sana all!\" 소리 듣는 건 당신 😎";
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function mk(s){return esc(s).replace(/\*([^*]+)\*/g,'<b class="st">$1</b>')}
+const LEGEND=`<div class="legend"><div class="lt">🔤 강세 읽는 법</div><ul>
+ <li>부호 없음 → 끝에서 두 번째 음절을 강하게 (kaibigan, tayo)</li>
+ <li><b>á</b> → 그 음절을 강하게 (kamí, siyá)</li>
+ <li><b>à</b> → 끝에서 두 번째를 강하게 + 끝을 목에서 짧게 끊기 (batà 아이)</li>
+ <li><b>â</b> → 마지막 음절을 강하게 + 끝을 끊기 (pô, basâ 젖은)</li>
+ <li>발음·영어의 <b class="st">밑줄 글자</b> = 강하게 읽는 음절 · <b>ㅅ</b> = 끊는 소리 (문장 중간에선 거의 안 들려요)</li>
+</ul><div class="lm">학습지는 실제 생활 글처럼 부호 없이 나와요.</div></div>`;
+
+/* tabs */
+const tabCards=document.getElementById('tabCards'), tabQuiz=document.getElementById('tabQuiz');
+const pCards=document.getElementById('cards'), pQuiz=document.getElementById('quiz');
+function setTab(name){
+  const quiz=name==='quiz';
+  tabCards.setAttribute('aria-selected',String(!quiz)); tabQuiz.setAttribute('aria-selected',String(quiz));
+  pCards.hidden=quiz; pQuiz.hidden=!quiz;
+}
+tabCards.addEventListener('click',()=>{location.hash='cards'});
+tabQuiz.addEventListener('click',()=>{location.hash='quiz'});
+window.addEventListener('hashchange',()=>setTab(location.hash==='#quiz'?'quiz':'cards'));
+setTab(location.hash==='#quiz'?'quiz':'cards');
+
+/* sentence cards */
+pCards.innerHTML=LEGEND+CARDS.map((c,n)=>`<article class="sent">
+  <div class="no">문장 ${n+1}</div>
+  <h2>${mk(c.tl)}</h2>
+  <div class="pron">🔊 ${mk(c.pron)}</div>
+  <div class="tw"><table><thead><tr><th>따갈로그</th><th>발음</th><th>뜻</th></tr></thead>
+   <tbody>${c.w.map(r=>`<tr><td>${mk(r[0])}</td><td>${mk(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>
+  <div class="tr"><span>💬 ${esc(c.ko)}</span><span class="en">🇺🇸 ${mk(c.en)}</span></div>
+  <div class="tw"><table><thead><tr><th>English</th><th>뜻</th></tr></thead>
+   <tbody>${c.ew.map(r=>`<tr><td>${mk(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>
+  ${c.note?`<div class="note">${esc(c.note)}</div>`:''}
+</article>`).join('')+`<button class="next" id="toQuiz">✏️ 학습지 풀러 가기</button>`;
+document.getElementById('toQuiz').addEventListener('click',()=>{location.hash='quiz';window.scrollTo({top:0,behavior:'smooth'})});
+
+/* quiz */
+let i=0, score=0, res=[];
+const card=document.getElementById('card'), prog=document.getElementById('progress');
+function drawProgress(){prog.innerHTML=Q.map((_,k)=>`<span class="${res[k]===true?'ok':res[k]===false?'bad':k===i?'now':''}"></span>`).join('')}
+function show(){
+  drawProgress();
+  if(i>=Q.length) return finish();
+  const q=Q[i];
+  card.innerHTML=`<div class="qlabel">${esc(q.label)} <span style="color:var(--muted);font-size:14px">/ ${Q.length}</span></div>
+   ${q.scene?`<p class="scene">${esc(q.scene)}</p>`:''}
+   ${q.line?`<div class="line">🗣️ <b>${esc(q.line[0])}</b><small>${esc(q.line[1])}</small></div>`:''}
+   <p class="ask">${esc(q.ask)}</p>
+   <div class="opts">${q.opts.map((o,k)=>`<button class="opt" id="opt${k}" data-k="${k}"><span class="k">${'ABC'[k]}</span><span>${esc(o[0])}</span></button>`).join('')}</div>
+   <div id="fb"></div>`;
+  card.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.k)));
+}
+function pick(k){
+  const q=Q[i], ok=k===q.a;
+  res[i]=ok; if(ok) score++;
+  card.querySelectorAll('.opt').forEach((b,n)=>{b.disabled=true;
+    if(n===q.a) b.classList.add('ok'); else if(n===k) b.classList.add('bad'); else b.classList.add('dim');});
+  const fb=document.getElementById('fb');
+  fb.innerHTML=ok
+    ? `<div class="fb ok"><div class="t">⭕ 정답이에요!</div><p>${esc(q.opts[k][1].replace(/^정답! /,''))}</p></div>`
+    : `<div class="fb bad"><div class="t">❌ 아쉬워요</div><p><b>${esc(q.opts[k][0])}</b> → ${esc(q.opts[k][1])}</p><p>정답은 <b>${'ABC'[q.a]}) ${esc(q.opts[q.a][0])}</b> · ${esc(q.opts[q.a][1].replace(/^정답! /,''))}</p></div>`;
+  fb.insertAdjacentHTML('beforeend',`<button class="next" id="nextBtn" style="width:100%;margin-top:12px">${i===Q.length-1?'결과 보기':'다음 문제 →'}</button>`);
+  drawProgress();
+  const nb=document.getElementById('nextBtn'); nb.addEventListener('click',()=>{i++;show();window.scrollTo({top:0,behavior:'smooth'})}); nb.focus({preventScroll:true});
+}
+function finish(){
+  const win=score>=7;
+  card.classList.add('result');
+  card.innerHTML=`<div class="qlabel">미션 결과</div>
+   <div class="big">${score}<small> / ${Q.length}</small></div>
+   <p style="margin:0;font-weight:700">${win?WIN_MSG:LOSE_MSG}</p>
+   <div class="review">${Q.map((q,k)=>`<div><span>${res[k]?'⭕':'❌'}</span><span>${esc(q.label)} · ${esc(q.opts[q.a][0])}</span></div>`).join('')}</div>
+   <button class="next" id="again" style="width:100%">다시 풀기</button>`;
+  document.getElementById('again').addEventListener('click',()=>{i=0;score=0;res=[];card.classList.remove('result');show()});
+}
+show();
+}
+</script>
+
+
+<style>.tlnav{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;gap:8px;max-width:560px;margin:0 auto;padding:10px 16px;background:var(--bg,#f3f5fb);font:700 15px "Noto Sans KR",sans-serif}
+.tlnav a{color:var(--accent,#1f4fa8);text-decoration:none;padding:6px 4px}</style>
+<script>
+(function(){
+  var N=18;
+  var nav=document.createElement('nav');nav.className='tlnav';
+  nav.innerHTML='<a href="../index.html">← 목록</a>'+(N<100?'<a href="019.html">다음 #'+(N+1)+' →</a>':'');
+  document.body.prepend(nav);
+  try{localStorage.setItem('tl-last',N)}catch(e){}
+  if(typeof finish==='function'){
+    var f=finish;
+    finish=function(){f();try{
+      var k='tl-'+N,o=JSON.parse(localStorage.getItem(k)||'{}');
+      localStorage.setItem(k,JSON.stringify({score:score,total:Q.length,best:Math.max(o.best||0,score),t:Date.now()}));
+    }catch(e){}};
+  }
+})();
+</script>
+</body></html>

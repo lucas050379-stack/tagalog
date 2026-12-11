@@ -1,0 +1,218 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>따갈로그 #79 병원·비상</title>
+<meta name="claude:search" content="한국어 사용자를 위한 따갈로그(필리핀어) 하루 학습 페이지. 병원·비상 문장 5개를 강세·발음·단어 표와 함께 카드로 보여 주고, 학습지 탭에서 장면 이야기형 8문제를 한 문제씩 풀며 바로 정답과 해설을 확인한다. 단어장, 회화 수업, 퀴즈 워크북 형태.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: one centered workbook; tabs switch between sentence cards and the one-question-at-a-time quiz */
+:root{
+  --bg:#f3f5fb; --card:#ffffff; --fg:#1b2238; --muted:#5d6680; --line:#dfe3ef;
+  --accent:#1f4fa8; --sun:#f2b705;
+  --ok:#1d8a52; --ok-bg:#e4f5ec; --bad:#c23a32; --bad-bg:#fbe9e7;
+  --display:"Jua","Noto Sans KR",system-ui,sans-serif;
+  --body:"Noto Sans KR",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11152a; --card:#1a2038; --fg:#e8ebf5; --muted:#9aa3bd; --line:#2c3454;
+  --accent:#7ea6ff; --sun:#f5c638;
+  --ok:#5fd394; --ok-bg:#183527; --bad:#ff8a80; --bad-bg:#3a1d1d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11152a; --card:#1a2038; --fg:#e8ebf5; --muted:#9aa3bd; --line:#2c3454;
+  --accent:#7ea6ff; --sun:#f5c638;
+  --ok:#5fd394; --ok-bg:#183527; --bad:#ff8a80; --bad-bg:#3a1d1d; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:560px;margin:0 auto;padding-block:20px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-direction:column;gap:4px}
+.eyebrow{font-size:13px;letter-spacing:.06em;color:var(--muted)}
+h1{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.25;margin:0;text-wrap:balance}
+h1 .num{color:var(--accent)}
+.mission{font-size:15px;color:var(--muted)}
+.tabs{display:flex;gap:4px;background:var(--line);border-radius:12px;padding:4px}
+.tab{flex:1;font:inherit;font-weight:700;font-size:15px;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:10px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--card);color:var(--accent)}
+.tab:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.panel{display:flex;flex-direction:column;gap:16px}
+/* sentence cards */
+.sent{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.sent .no{font-family:var(--display);font-size:15px;color:var(--accent)}
+.sent h2{font-family:var(--display);font-weight:400;font-size:23px;line-height:1.3;margin:0}
+.pron{color:var(--muted);font-size:15px}
+.tw{overflow-x:auto}
+.tw table{width:100%;border-collapse:collapse;font-size:14px}
+.tw th{text-align:left;font-weight:500;font-size:12px;letter-spacing:.04em;color:var(--muted);padding:4px 8px;border-bottom:1.5px solid var(--line)}
+.tw td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tw td:first-child{font-weight:700;white-space:nowrap}
+.tr{display:flex;flex-direction:column;gap:2px;background:var(--bg);border-radius:10px;padding:10px 12px;font-size:15px}
+.tr .en{color:var(--muted)}
+.note{font-size:14px;color:var(--fg);border-left:3px solid var(--sun);padding-left:10px}
+/* quiz */
+.progress{display:flex;gap:4px}
+.progress span{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.progress span.ok{background:var(--ok)} .progress span.bad{background:var(--bad)} .progress span.now{background:var(--sun)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.qlabel{font-family:var(--display);font-size:17px;color:var(--accent)}
+.scene{margin:0;font-size:16px}
+.line{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:15px}
+.line b{font-weight:700}
+.line small{display:block;color:var(--muted);font-size:13px}
+.ask{font-weight:700;margin:0}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;
+  font:inherit;color:var(--fg);background:var(--card);border:1.5px solid var(--line);border-radius:12px;
+  padding:13px 14px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.opt .k{font-family:var(--display);font-size:17px;color:var(--muted);min-width:20px}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt.dim{opacity:.55}
+.fb{border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.fb.ok{background:var(--ok-bg)} .fb.bad{background:var(--bad-bg)}
+.fb .t{font-family:var(--display);font-size:20px}
+.fb.ok .t{color:var(--ok)} .fb.bad .t{color:var(--bad)}
+.fb p{margin:0;font-size:15px}
+.next{font:inherit;font-weight:700;border:0;border-radius:12px;padding:14px;background:var(--accent);color:var(--card);cursor:pointer}
+.next:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.result{text-align:center;align-items:center}
+.big{font-family:var(--display);font-size:56px;line-height:1;color:var(--accent)}
+.big small{font-size:24px;color:var(--muted)}
+.review{width:100%;text-align:left;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.review div{display:flex;gap:8px}
+.tip{font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:12px 14px}
+/* stress marks: *x* in pron / English → underlined accent syllable */
+.st{font-weight:700;color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.legend{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;display:flex;flex-direction:column;gap:6px}
+.legend .lt{font-family:var(--display);font-size:16px;color:var(--accent)}
+.legend ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
+.legend .lm{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">오늘의 따갈로그 · 2월 25일</div>
+    <h1><span class="num">#79</span> 병원·비상 미션</h1>
+    <div class="mission">🩹 다사다난 목요일! 발목 삐어 퉁퉁 → 입원해야 하나요? → 혈압약이 떨어져 가요 → 비상시 누구에게 연락? → 친구에게 '얼른 나아!'</div>
+  </header>
+  <div class="tabs" role="tablist">
+    <button class="tab" id="tabCards" role="tab" aria-selected="true" aria-controls="cards">📖 문장 카드</button>
+    <button class="tab" id="tabQuiz" role="tab" aria-selected="false" aria-controls="quiz">✏️ 학습지</button>
+  </div>
+  <section class="panel" id="cards" role="tabpanel"></section>
+  <section class="panel" id="quiz" role="tabpanel" hidden>
+    <div class="progress" id="progress"></div>
+    <div class="card" id="card"></div>
+  </section>
+  <div class="tip">💡 필리핀 병원 필수 단어: <b>confine</b>(입원, Taglish), <b>altapresyon</b>(고혈압), <b>emergency contact</b>(비상 연락처). 쾌유 인사는 <b>Magpagaling ka!</b>(얼른 나아!).</div>
+</div>
+
+<script>
+/* 문장 카드: tl 문장(강세 부호 tuldik 표기), pron 발음(*강세 음절*, 끊는 소리 ㅅ), w [따갈로그(부호), 발음(*강세*), 뜻], ko 번역, en 영어(*강세 음절*), ew [English(음절·*강세*), 뜻], note 참고(선택) */
+const CARDS = [{"tl": "Natapilok akó at namamagâ ang bukung-bukong ko.", "pron": "나타*필*록 아*코* 앗 나마마*가* 앙 부*쿵* 부*콩* 코", "w": [["natapilok", "나타*필*록", "발목을 삐었다 ← tapilok (na-, 완료)"], ["akó", "아*코*", "나"], ["at", "앗", "그리고"], ["namamagâ", "나마마*가*ㅅ", "부어오르고 있다 ← magâ (na-, 진행)"], ["ang", "앙", "주제 표지어"], ["bukung-bukong", "부*쿵* 부*콩*", "발목"], ["ko", "코", "나의"]], "ko": "발목을 삐었는데 퉁퉁 부었어요.", "en": "I *sprained* my *an*kle and it's *swell*ing.", "ew": [["I *sprained*", "나는 삐었다"], ["my *an*·kle", "발목"], ["and it's *swell*·ing", "부어오르고 있다"]], "note": "natapilok = 발을 헛디뎌 삐었다. 바로 쓰는 응급 처치: Lagyan mo ng yelo(얼음을 대). bukung-bukong의 강세는 사전마다 표기가 달라요."}, {"tl": "Kailangan ko pô bang ma-confine?", "pron": "카이*랑*안 코 포 방 마 콘*파*인?", "w": [["kailangan", "카이*랑*안", "~해야 한다"], ["ko", "코", "내가"], ["pô", "*포*ㅅ", "존댓말 불변화사"], ["ba + -ng", "방", "의문 + 연결사"], ["ma-confine", "마 콘*파*인", "입원되다 (ma- + 영어, Taglish)"]], "ko": "제가 입원해야 하나요?", "en": "Do I *need* to be *ad*mitted?", "ew": [["Do I *need* to", "~해야 하나요"], ["be ad·*mit*·ted", "입원되다"]], "note": "필리핀에선 입원을 confine(Taglish)이라고 해요. 퇴원은 ma-discharge. 순수 따갈로그로는 maospital."}, {"tl": "Nauubusan na pô akó ng gamot para sa altapresyón.", "pron": "나우우부*산* 나 포 아*코* 낭 가*못* *파*라 사 알타프레*숀*", "w": [["nauubusan", "나우우부*산*", "떨어져 가고 있다 ← ubos (na- -an, 진행)"], ["na", "나", "이제"], ["pô", "*포*ㅅ", "존댓말 불변화사"], ["akó", "아*코*", "나"], ["ng", "낭", "~이"], ["gamot", "가*못*", "약"], ["para sa", "*파*라 사", "~용"], ["altapresyón", "알타프레*숀*", "고혈압"]], "ko": "혈압약이 거의 다 떨어져 가요.", "en": "I'm *run*ning *out* of my *blood* *pres*sure *med*icine.", "ew": [["I'm *run*·ning *out*", "다 떨어져 간다"], ["of my *blood* *pres*·sure", "혈압용"], ["*med*·i·cine", "약"]], "note": "na- -an 진행 = (안 좋은 일을) 당하고 있다: nauubusan(바닥나는 중). #46 nasiraan과 같은 패턴이에요. altapresyon = 스페인어 alta presión."}, {"tl": "Sino pô ang dapat kong tawagan kapag may emergency?", "pron": "*시*노 포 앙 *다*팟 콩 타와*간* 카*팍* 마이 이*머*전시?", "w": [["sino", "*시*노", "누구"], ["pô", "*포*ㅅ", "존댓말 불변화사"], ["ang", "앙", "주제 표지어"], ["dapat", "*다*팟", "~해야 하는"], ["ko + -ng", "콩", "내가 + 연결사"], ["tawagan", "타와*간*", "전화하다 ← tawag (-an)"], ["kapag", "카*팍*", "~할 때"], ["may", "마이", "~이 있다"], ["emergency", "이*머*전시", "비상 상황"]], "ko": "비상시엔 누구에게 연락해야 하나요?", "en": "*Who* should I *call* in an e*mer*gency?", "ew": [["*Who* should I *call*", "누구에게 전화해야 하나요"], ["in an e·*mer*·gen·cy", "비상시에"]], "note": "tawagan = ~에게 전화하다(받는 사람이 주제). 필리핀 공통 긴급번호는 911, 동네 행정 사무소 barangay hall에도 연락해요."}, {"tl": "Magpagalíng ka!", "pron": "막파갈*링* 카!", "w": [["magpagalíng", "막파갈*링*", "몸조리 잘하다, 낫다 ← galíng (magpa-)"], ["ka", "카", "너"]], "ko": "얼른 나아!", "en": "Get *well* *soon*!", "ew": [["Get *well*", "나아라"], ["*soon*", "얼른"]], "note": "magpagaling = 스스로를 낫게 하다. 아픈 친구에게 보내는 쾌유 인사의 정석이에요. 어른께는 Magpagaling po kayo."}];
+
+const Q = [{"scene": "조깅하다 발을 헛디뎠어요. 클리닉 간호사에게 증상을 말해요.", "ask": "발목을 삐었는데 퉁퉁 부었다고 해요.", "opts": [["Natapilok ako at namamaga ang bukung-bukong ko.", "정답! natapilok = 삐었다, namamaga = 부어오르다, bukung-bukong = 발목."], ["Nahihilo ako at nasusuka.", "\"어지럽고 메스꺼워요\"예요."], ["Nabali ang braso ko.", "\"팔이 부러졌어요\"예요."]], "a": 0, "label": "장면 1"}, {"scene": "엑스레이를 찍었어요. 집에 가도 될지 걱정이에요.", "ask": "의사에게 입원해야 하냐고 물어봐요.", "opts": [["Puwede na po ba akong mag-jogging?", "\"이제 조깅해도 돼요?\"예요. 너무 이르죠!"], ["Kailangan ko po bang ma-confine?", "정답! ma-confine = 입원되다(Taglish)."], ["Na-discharge na po ba ako?", "\"저 퇴원했어요?\"예요."]], "a": 1, "label": "장면 2"}, {"scene": "진료 끝에 아빠 혈압약도 처방받으려고 해요.", "ask": "아빠가 할 말: 혈압약이 거의 다 떨어져 가요.", "opts": [["Marami pa po akong gamot.", "\"약 아직 많아요\"예요."], ["Bumibili po ako ng gamot para sa ubo.", "\"기침약 사고 있어요\"예요."], ["Nauubusan na po ako ng gamot para sa altapresyon.", "정답! nauubusan = 떨어져 가고 있다, altapresyon = 고혈압."]], "a": 2, "label": "장면 3"}, {"scene": "새로 이사한 콘도 관리실에서 안내를 받아요.", "ask": "비상시엔 누구에게 연락해야 하냐고 물어봐요.", "opts": [["Sino po ang dapat kong tawagan kapag may emergency?", "정답! dapat = ~해야 하는, tawagan = 전화하다, kapag may emergency = 비상시."], ["Sino po ang tumawag sa akin kahapon?", "\"어제 누가 저한테 전화했어요?\"예요."], ["Saan po ang emergency exit?", "\"비상구 어디예요?\"예요. 연락처가 아니에요."]], "a": 0, "label": "장면 4"}, {"scene": "독감으로 결근한 동료 Joy에게 메시지를 보내요.", "ask": "얼른 나으라고 해요.", "opts": [["Magpahinga ka na lang sa trabaho!", "\"일하면서 쉬어!\"예요. 어색해요."], ["Magpagaling ka!", "정답! magpagaling = 몸조리 잘해, 얼른 나아."], ["Magtrabaho ka na!", "\"일해!\"예요. 너무해요!"]], "a": 1, "label": "장면 5"}, {"ask": "'ma-discharge'는 무슨 뜻일까요?", "opts": [["입원하다", "입원은 ma-confine이에요."], ["퇴원하다", "정답! ma-discharge = 퇴원되다(Taglish)."], ["진찰받다", "진찰은 magpa-check-up이에요."]], "a": 1, "label": "단어 체크 6", "scene": ""}, {"ask": "'tawagan'과 'tumawag'의 차이는?", "opts": [["tawagan = ~에게 전화하다(받는 사람 중심), tumawag = 전화하다(거는 사람 중심)", "정답! Tawagan mo si Ana. / Tumawag ka kay Ana."], ["tawagan은 과거, tumawag은 미래", "시제 차이가 아니에요."], ["둘 다 '이름을 부르다'만 뜻한다", "둘 다 전화한다는 뜻으로 자주 써요."]], "a": 0, "label": "단어 체크 7", "scene": ""}, {"ask": "'Bet ko 'yan!'은 무슨 뜻일까요?", "opts": [["그거 내기하자!", "내기는 pustahan이에요."], ["그거 별로야", "별로는 Hindi ko bet이에요."], ["그거 완전 내 스타일이야!", "정답! bet = 마음에 들다(슬랭)."]], "a": 2, "label": "🔁 복습 8 (#78)", "scene": ""}];
+const WIN_MSG="🎉 미션 성공! 부상·입원·약·비상 연락·쾌유까지, 병원 상황 완벽 대처 🩹";
+const LOSE_MSG="조금만 더! 한 번 더 풀면 병원에서도 침착하게 🏥";
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function mk(s){return esc(s).replace(/\*([^*]+)\*/g,'<b class="st">$1</b>')}
+const LEGEND=`<div class="legend"><div class="lt">🔤 강세 읽는 법</div><ul>
+ <li>부호 없음 → 끝에서 두 번째 음절을 강하게 (kaibigan, tayo)</li>
+ <li><b>á</b> → 그 음절을 강하게 (kamí, siyá)</li>
+ <li><b>à</b> → 끝에서 두 번째를 강하게 + 끝을 목에서 짧게 끊기 (batà 아이)</li>
+ <li><b>â</b> → 마지막 음절을 강하게 + 끝을 끊기 (pô, basâ 젖은)</li>
+ <li>발음·영어의 <b class="st">밑줄 글자</b> = 강하게 읽는 음절 · <b>ㅅ</b> = 끊는 소리 (문장 중간에선 거의 안 들려요)</li>
+</ul><div class="lm">학습지는 실제 생활 글처럼 부호 없이 나와요.</div></div>`;
+
+/* tabs */
+const tabCards=document.getElementById('tabCards'), tabQuiz=document.getElementById('tabQuiz');
+const pCards=document.getElementById('cards'), pQuiz=document.getElementById('quiz');
+function setTab(name){
+  const quiz=name==='quiz';
+  tabCards.setAttribute('aria-selected',String(!quiz)); tabQuiz.setAttribute('aria-selected',String(quiz));
+  pCards.hidden=quiz; pQuiz.hidden=!quiz;
+}
+tabCards.addEventListener('click',()=>{location.hash='cards'});
+tabQuiz.addEventListener('click',()=>{location.hash='quiz'});
+window.addEventListener('hashchange',()=>setTab(location.hash==='#quiz'?'quiz':'cards'));
+setTab(location.hash==='#quiz'?'quiz':'cards');
+
+/* sentence cards */
+pCards.innerHTML=LEGEND+CARDS.map((c,n)=>`<article class="sent">
+  <div class="no">문장 ${n+1}</div>
+  <h2>${mk(c.tl)}</h2>
+  <div class="pron">🔊 ${mk(c.pron)}</div>
+  <div class="tw"><table><thead><tr><th>따갈로그</th><th>발음</th><th>뜻</th></tr></thead>
+   <tbody>${c.w.map(r=>`<tr><td>${mk(r[0])}</td><td>${mk(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>
+  <div class="tr"><span>💬 ${esc(c.ko)}</span><span class="en">🇺🇸 ${mk(c.en)}</span></div>
+  <div class="tw"><table><thead><tr><th>English</th><th>뜻</th></tr></thead>
+   <tbody>${c.ew.map(r=>`<tr><td>${mk(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>
+  ${c.note?`<div class="note">${esc(c.note)}</div>`:''}
+</article>`).join('')+`<button class="next" id="toQuiz">✏️ 학습지 풀러 가기</button>`;
+document.getElementById('toQuiz').addEventListener('click',()=>{location.hash='quiz';window.scrollTo({top:0,behavior:'smooth'})});
+
+/* quiz */
+let i=0, score=0, res=[];
+const card=document.getElementById('card'), prog=document.getElementById('progress');
+function drawProgress(){prog.innerHTML=Q.map((_,k)=>`<span class="${res[k]===true?'ok':res[k]===false?'bad':k===i?'now':''}"></span>`).join('')}
+function show(){
+  drawProgress();
+  if(i>=Q.length) return finish();
+  const q=Q[i];
+  card.innerHTML=`<div class="qlabel">${esc(q.label)} <span style="color:var(--muted);font-size:14px">/ ${Q.length}</span></div>
+   ${q.scene?`<p class="scene">${esc(q.scene)}</p>`:''}
+   ${q.line?`<div class="line">🗣️ <b>${esc(q.line[0])}</b><small>${esc(q.line[1])}</small></div>`:''}
+   <p class="ask">${esc(q.ask)}</p>
+   <div class="opts">${q.opts.map((o,k)=>`<button class="opt" id="opt${k}" data-k="${k}"><span class="k">${'ABC'[k]}</span><span>${esc(o[0])}</span></button>`).join('')}</div>
+   <div id="fb"></div>`;
+  card.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.k)));
+}
+function pick(k){
+  const q=Q[i], ok=k===q.a;
+  res[i]=ok; if(ok) score++;
+  card.querySelectorAll('.opt').forEach((b,n)=>{b.disabled=true;
+    if(n===q.a) b.classList.add('ok'); else if(n===k) b.classList.add('bad'); else b.classList.add('dim');});
+  const fb=document.getElementById('fb');
+  fb.innerHTML=ok
+    ? `<div class="fb ok"><div class="t">⭕ 정답이에요!</div><p>${esc(q.opts[k][1].replace(/^정답! /,''))}</p></div>`
+    : `<div class="fb bad"><div class="t">❌ 아쉬워요</div><p><b>${esc(q.opts[k][0])}</b> → ${esc(q.opts[k][1])}</p><p>정답은 <b>${'ABC'[q.a]}) ${esc(q.opts[q.a][0])}</b> · ${esc(q.opts[q.a][1].replace(/^정답! /,''))}</p></div>`;
+  fb.insertAdjacentHTML('beforeend',`<button class="next" id="nextBtn" style="width:100%;margin-top:12px">${i===Q.length-1?'결과 보기':'다음 문제 →'}</button>`);
+  drawProgress();
+  const nb=document.getElementById('nextBtn'); nb.addEventListener('click',()=>{i++;show();window.scrollTo({top:0,behavior:'smooth'})}); nb.focus({preventScroll:true});
+}
+function finish(){
+  const win=score>=7;
+  card.classList.add('result');
+  card.innerHTML=`<div class="qlabel">미션 결과</div>
+   <div class="big">${score}<small> / ${Q.length}</small></div>
+   <p style="margin:0;font-weight:700">${win?WIN_MSG:LOSE_MSG}</p>
+   <div class="review">${Q.map((q,k)=>`<div><span>${res[k]?'⭕':'❌'}</span><span>${esc(q.label)} · ${esc(q.opts[q.a][0])}</span></div>`).join('')}</div>
+   <button class="next" id="again" style="width:100%">다시 풀기</button>`;
+  document.getElementById('again').addEventListener('click',()=>{i=0;score=0;res=[];card.classList.remove('result');show()});
+}
+show();
+</script>
+
+
+<style>.tlnav{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;gap:8px;max-width:560px;margin:0 auto;padding:10px 16px;background:var(--bg,#f3f5fb);font:700 15px "Noto Sans KR",sans-serif}
+.tlnav a{color:var(--accent,#1f4fa8);text-decoration:none;padding:6px 4px}</style>
+<script>
+(function(){
+  var N=79;
+  var nav=document.createElement('nav');nav.className='tlnav';
+  nav.innerHTML='<a href="../index.html">← 목록</a>'+(N<100?'<a href="080.html">다음 #'+(N+1)+' →</a>':'');
+  document.body.prepend(nav);
+  try{localStorage.setItem('tl-last',N)}catch(e){}
+  if(typeof finish==='function'){
+    var f=finish;
+    finish=function(){f();try{
+      var k='tl-'+N,o=JSON.parse(localStorage.getItem(k)||'{}');
+      localStorage.setItem(k,JSON.stringify({score:score,total:Q.length,best:Math.max(o.best||0,score),t:Date.now()}));
+    }catch(e){}};
+  }
+})();
+</script>
+</body></html>
